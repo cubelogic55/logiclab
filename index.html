@@ -122,9 +122,8 @@
         <button id="btn-sound" title="효과음 켜기/끄기" class="tactile-btn w-8 h-8 rounded-lg text-sm bg-slate-100 hover:bg-slate-200 flex items-center justify-center" aria-label="효과음 토글">
           🔊
         </button>
-        <button id="btn-feedback" title="개선사항 / 버그 메모" class="tactile-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 flex items-center gap-1">
-          <span>🛠️</span><span class="hidden sm:inline">개선메모</span>
-          <span id="feedback-count-badge" class="hidden bg-amber-500 text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+        <button id="btn-contact" title="문의 / 버그 제보" class="tactile-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 flex items-center gap-1">
+          <span>📩</span><span>문의</span>
         </button>
       </div>
     </div>
@@ -184,7 +183,7 @@
                 미도전
               </span>
             </div>
-            <div class="text-[11px] font-bold text-indigo-600 mb-0.5">규칙 추론형 · 1~3분</div>
+            <div class="text-[11px] font-bold text-indigo-600 mb-0.5">규칙 추론형 · 250+ 규칙 엔진</div>
             <h2 class="text-lg font-extrabold text-slate-900">블랙박스</h2>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
               숫자를 넣어 출력을 관찰하고 숨겨진 규칙을 해독하세요. 감이 오면 3연속 검증 문제에 도전합니다.
@@ -494,8 +493,11 @@
             <span>✕</span> <span>숫자 지우기</span>
           </button>
         </div>
+        <button id="grid-btn-submit" class="tactile-btn w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm border-b-4 border-emerald-800">
+          ✅ 정답 확인 (제출)
+        </button>
         <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
-          <span>💡 팁: 표시한 칸을 한 번 더 누르면 취소됩니다. 완성된 줄은 초록색으로 켜집니다.</span>
+          <span>💡 팁: 자유롭게 남기기·지우기 후 [정답 확인]을 누르세요. 같은 칸 재클릭 시 취소됩니다.</span>
           <button id="grid-btn-hint" class="text-indigo-600 font-bold hover:underline shrink-0 ml-2">힌트 1칸</button>
         </div>
       </div>
@@ -623,33 +625,24 @@
     </div>
   </div>
 
-  <!-- Improvement & Bug Tracker Modal -->
-  <div id="modal-feedback" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3.5 animate-pop">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base text-slate-900">🛠️ 개선사항 · 버그 메모장</h3>
-        <button data-close-modal="modal-feedback" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
-      </div>
-      <p class="text-xs text-slate-600">
-        플레이하며 발견한 버그나 개선 아이디어를 기록해 두세요. 한 번에 복사해서 다음 개발 라운드에 바로 반영할 수 있습니다.
+  <!-- Contact / Inquiry Modal -->
+  <div id="modal-contact" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-700 space-y-4 animate-pop">
+      <h3 class="font-extrabold text-xl tracking-tight text-white">문의</h3>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        버그 제보, 서비스 및 기타 문의 사항이 있다면 아래 메일로 편하게 연락 주세요.
       </p>
-      <div class="flex gap-1.5">
-        <select id="fb-tag" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-          <option value="버그">🐞 버그</option>
-          <option value="밸런스">⚖️ 밸런스</option>
-          <option value="UI/UX">🎨 UI/UX</option>
-          <option value="신규기능">✨ 신규기능</option>
-        </select>
-        <input id="fb-text" type="text" placeholder="개선할 내용을 입력하세요..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-indigo-500" />
-        <button id="fb-add-btn" class="tactile-btn px-3 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">추가</button>
+      <div class="flex items-center justify-between gap-2 bg-slate-800/80 border border-slate-700 rounded-xl px-3.5 py-3">
+        <a href="mailto:cubeonsystem@naver.com" class="text-indigo-300 hover:text-indigo-200 underline font-mono text-sm font-semibold break-all">
+          cubeonsystem@naver.com
+        </a>
+        <button id="btn-copy-contact-email" class="tactile-btn shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-bold">
+          📋 복사
+        </button>
       </div>
-      <div id="fb-list" class="max-h-48 overflow-y-auto thin-scroll space-y-1.5">
-        <!-- Feedback items -->
-      </div>
-      <div class="flex justify-between items-center pt-2 border-t border-slate-100">
-        <button id="fb-clear-btn" class="text-xs font-semibold text-rose-600 hover:underline">전체 비우기</button>
-        <button id="fb-copy-btn" class="tactile-btn px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs">📋 마크다운 복사</button>
-      </div>
+      <button data-close-modal="modal-contact" class="tactile-btn w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-sm">
+        닫기
+      </button>
     </div>
   </div>
 
@@ -807,112 +800,163 @@
   let currentView = 'home';
 
   /* =========================================================
-     3. BLACK BOX RULES LIBRARY (20 Deducible Rules)
+     3. BLACK BOX RULES LIBRARY (250+ Deducible Rules Engine)
   ========================================================= */
   const digitsOf = (n) => String(Math.abs(Math.trunc(n))).split('').map(Number);
+  const sumDigits = (n) => digitsOf(n).reduce((a, b) => a + b, 0);
+  const revNum = (n) => Number(String(Math.abs(Math.trunc(n))).split('').reverse().join(''));
 
-  const BB_RULES = [
-    {
-      id: 'sum_x2',
-      desc: '각 자릿수의 합 × 2',
-      fn: (n) => digitsOf(n).reduce((a, b) => a + b, 0) * 2
-    },
-    {
-      id: 'max_minus_min',
-      desc: '가장 큰 자릿수 − 가장 작은 자릿수',
-      fn: (n) => { const d = digitsOf(n); return Math.max(...d) - Math.min(...d); }
-    },
-    {
-      id: 'double_plus_3',
-      desc: '입력값 × 2 + 3',
-      fn: (n) => n * 2 + 3
-    },
-    {
-      id: 'reverse_plus_1',
-      desc: '숫자를 거꾸로 뒤집고 + 1',
-      fn: (n) => Number(String(Math.abs(n)).split('').reverse().join('')) + 1
-    },
-    {
-      id: 'even_half_odd_triple',
-      desc: '짝수면 ÷ 2, 홀수면 × 3 + 1',
-      fn: (n) => (n % 2 === 0 ? n / 2 : n * 3 + 1)
-    },
-    {
-      id: 'sum_squares',
-      desc: '각 자릿수의 제곱의 합',
-      fn: (n) => digitsOf(n).reduce((a, b) => a + b * b, 0)
-    },
-    {
-      id: 'first_times_last',
-      desc: '첫째 자릿수 × 마지막 자릿수',
-      fn: (n) => { const d = digitsOf(n); return d[0] * d[d.length - 1]; }
-    },
-    {
-      id: 'len_10_plus_last',
-      desc: '(자릿수 개수 × 10) + 마지막 자릿수',
-      fn: (n) => { const d = digitsOf(n); return d.length * 10 + d[d.length - 1]; }
-    },
-    {
-      id: 'hundred_minus_n',
-      desc: '100 − 입력값',
-      fn: (n) => 100 - n
-    },
-    {
-      id: 'each_plus_1_sum',
-      desc: '각 자릿수에 1씩 더한 뒤 모두 합하기',
-      fn: (n) => digitsOf(n).reduce((a, b) => a + (b + 1), 0)
-    },
-    {
-      id: 'n_plus_sum',
-      desc: '입력값 + 각 자릿수의 합',
-      fn: (n) => n + digitsOf(n).reduce((a, b) => a + b, 0)
-    },
-    {
-      id: 'max_x_len',
-      desc: '가장 큰 자릿수 × 자릿수 개수',
-      fn: (n) => { const d = digitsOf(n); return Math.max(...d) * d.length; }
-    },
-    {
-      id: 'mod_7_x_3',
-      desc: '(입력값을 7로 나눈 나머지) × 3',
-      fn: (n) => (((n % 7) + 7) % 7) * 3
-    },
-    {
-      id: 'triple_minus_5',
-      desc: '입력값 × 3 − 5',
-      fn: (n) => n * 3 - 5
-    },
-    {
-      id: 'even_digit_count_x10',
-      desc: '자릿수 중 짝수(0 포함)의 개수 × 10 + 자릿수 개수',
-      fn: (n) => { const d = digitsOf(n); return d.filter(x => x % 2 === 0).length * 10 + d.length; }
-    },
-    {
-      id: 'sum_plus_max',
-      desc: '각 자릿수의 합 + 가장 큰 자릿수',
-      fn: (n) => { const d = digitsOf(n); return d.reduce((a, b) => a + b, 0) + Math.max(...d); }
-    },
-    {
-      id: 'diff_from_nearest_10',
-      desc: '입력값 + (자릿수 개수 × 5)',
-      fn: (n) => n + digitsOf(n).length * 5
-    },
-    {
-      id: 'first_plus_last_x2',
-      desc: '(첫째 자릿수 + 마지막 자릿수) × 2',
-      fn: (n) => { const d = digitsOf(n); return (d[0] + d[d.length - 1]) * 2; }
-    },
-    {
-      id: 'product_of_nonzero',
-      desc: '0을 제외한 각 자릿수의 곱',
-      fn: (n) => digitsOf(n).filter(x => x !== 0).reduce((a, b) => a * b, 1)
-    },
-    {
-      id: 'square_plus_1',
-      desc: '(각 자릿수의 합)² + 1',
-      fn: (n) => { const s = digitsOf(n).reduce((a, b) => a + b, 0); return s * s + 1; }
+  function buildBlackBoxRules() {
+    const rules = [];
+    const add = (id, desc, fn) => rules.push({ id, desc, fn });
+    const fmtOffset = (b) => b === 0 ? '' : (b > 0 ? ` + ${b}` : ` − ${Math.abs(b)}`);
+
+    // Category A: 1차 선형 변환 (42개)
+    for (const a of [2, 3, 4, 5]) {
+      for (const b of [-7, -5, -3, -1, 1, 2, 3, 5, 7, 10]) {
+        add(`lin_${a}_${b}`, `입력값 × ${a}${fmtOffset(b)}`, (n) => n * a + b);
+      }
     }
-  ];
+    for (const c of [100, 200, 500, 1000]) {
+      add(`sub_${c}`, `${c} − 입력값`, (n) => c - n);
+    }
+
+    // Category B: 각 자릿수의 합 변형 (46개)
+    for (const a of [1, 2, 3, 4, 5]) {
+      for (const b of [-3, -1, 0, 1, 2, 3, 5, 10]) {
+        if (a === 1 && b === 0) {
+          add('sum_raw', '각 자릿수의 합', (n) => sumDigits(n));
+        } else {
+          const base = a === 1 ? '각 자릿수의 합' : `각 자릿수의 합 × ${a}`;
+          add(`sum_${a}_${b}`, `${base}${fmtOffset(b)}`, (n) => sumDigits(n) * a + b);
+        }
+      }
+    }
+    for (const b of [0, 1, 2, 3, 5, 10]) {
+      add(`sum_sq_${b}`, `(각 자릿수의 합)²${fmtOffset(b)}`, (n) => { const s = sumDigits(n); return s * s + b; });
+    }
+
+    // Category C: 최대/최소 자릿수 연산 (64개)
+    for (const a of [1, 2, 3, 4, 5]) {
+      for (const b of [0, 1, 2, 3, 5]) {
+        const base = a === 1 ? '(가장 큰 자릿수 − 가장 작은 자릿수)' : `(가장 큰 자릿수 − 가장 작은 자릿수) × ${a}`;
+        add(`maxmin_diff_${a}_${b}`, `${base}${fmtOffset(b)}`, (n) => {
+          const d = digitsOf(n);
+          return (Math.max(...d) - Math.min(...d)) * a + b;
+        });
+      }
+    }
+    for (const a of [1, 2, 3, 4]) {
+      for (const b of [0, 1, 2, 5]) {
+        const base = a === 1 ? '(가장 큰 자릿수 + 가장 작은 자릿수)' : `(가장 큰 자릿수 + 가장 작은 자릿수) × ${a}`;
+        add(`maxmin_sum_${a}_${b}`, `${base}${fmtOffset(b)}`, (n) => {
+          const d = digitsOf(n);
+          return (Math.max(...d) + Math.min(...d)) * a + b;
+        });
+      }
+    }
+    for (const a of [2, 3, 4, 5, 10]) {
+      for (const b of [0, 1, 3, 5]) {
+        add(`max_lin_${a}_${b}`, `가장 큰 자릿수 × ${a}${fmtOffset(b)}`, (n) => Math.max(...digitsOf(n)) * a + b);
+      }
+    }
+    for (const b of [0, 1, 2, 5, 10]) {
+      add(`max_x_min_${b}`, `(가장 큰 자릿수 × 가장 작은 자릿수)${fmtOffset(b)}`, (n) => {
+        const d = digitsOf(n);
+        return Math.max(...d) * Math.min(...d) + b;
+      });
+    }
+
+    // Category D: 첫째·마지막 자릿수 연산 (34개)
+    for (const a of [1, 2, 3, 4]) {
+      for (const b of [0, 1, 2, 5]) {
+        const base = a === 1 ? '(첫째 자릿수 + 마지막 자릿수)' : `(첫째 자릿수 + 마지막 자릿수) × ${a}`;
+        add(`fl_sum_${a}_${b}`, `${base}${fmtOffset(b)}`, (n) => {
+          const d = digitsOf(n);
+          return (d[0] + d[d.length - 1]) * a + b;
+        });
+      }
+    }
+    for (const b of [0, 1, 2, 3, 5, 10]) {
+      add(`fl_prod_${b}`, `(첫째 자릿수 × 마지막 자릿수)${fmtOffset(b)}`, (n) => {
+        const d = digitsOf(n);
+        return d[0] * d[d.length - 1] + b;
+      });
+    }
+    for (const a of [1, 2, 3, 5]) {
+      for (const b of [0, 1, 2]) {
+        const base = a === 1 ? '|첫째 자릿수 − 마지막 자릿수|' : `|첫째 자릿수 − 마지막 자릿수| × ${a}`;
+        add(`fl_diff_${a}_${b}`, `${base}${fmtOffset(b)}`, (n) => {
+          const d = digitsOf(n);
+          return Math.abs(d[0] - d[d.length - 1]) * a + b;
+        });
+      }
+    }
+
+    // Category E: 자릿수 개수(길이) 연계 (20개)
+    add('len10_last', '(자릿수 개수 × 10) + 마지막 자릿수', (n) => { const d = digitsOf(n); return d.length * 10 + d[d.length - 1]; });
+    add('len10_first', '(자릿수 개수 × 10) + 첫째 자릿수', (n) => { const d = digitsOf(n); return d.length * 10 + d[0]; });
+    add('len10_max', '(자릿수 개수 × 10) + 가장 큰 자릿수', (n) => { const d = digitsOf(n); return d.length * 10 + Math.max(...d); });
+    add('len10_sum', '(자릿수 개수 × 10) + 각 자릿수의 합', (n) => { const d = digitsOf(n); return d.length * 10 + sumDigits(n); });
+    for (const a of [2, 3, 5, 10]) {
+      add(`n_plus_len_${a}`, `입력값 + (자릿수 개수 × ${a})`, (n) => n + digitsOf(n).length * a);
+      add(`sum_x_len_${a}`, `(각 자릿수의 합 × 자릿수 개수)${fmtOffset(a)}`, (n) => sumDigits(n) * digitsOf(n).length + a);
+      add(`max_x_len_${a}`, `(가장 큰 자릿수 × 자릿수 개수)${fmtOffset(a)}`, (n) => Math.max(...digitsOf(n)) * digitsOf(n).length + a);
+    }
+    add('each_plus1_sum', '각 자릿수에 1씩 더한 뒤 모두 합하기', (n) => digitsOf(n).reduce((a, b) => a + (b + 1), 0));
+    add('each_plus2_sum', '각 자릿수에 2씩 더한 뒤 모두 합하기', (n) => digitsOf(n).reduce((a, b) => a + (b + 2), 0));
+    add('n_plus_sum', '입력값 + 각 자릿수의 합', (n) => n + sumDigits(n));
+    add('n_minus_sum', '입력값 − 각 자릿수의 합', (n) => n - sumDigits(n));
+
+    // Category F: 뒤집기 · 제곱합 · 자릿수 곱 (20개)
+    for (const b of [-1, 0, 1, 2, 3, 5, 10]) {
+      add(`rev_${b}`, `숫자를 거꾸로 뒤집기${fmtOffset(b)}`, (n) => revNum(n) + b);
+    }
+    add('n_plus_rev', '입력값 + 숫자를 거꾸로 뒤집은 값', (n) => n + revNum(n));
+    add('n_diff_rev', '|입력값 − 숫자를 거꾸로 뒤집은 값|', (n) => Math.abs(n - revNum(n)));
+    for (const b of [0, 1, 2, 5, 10]) {
+      add(`sq_sum_${b}`, `각 자릿수의 제곱의 합${fmtOffset(b)}`, (n) => digitsOf(n).reduce((a, d) => a + d * d, 0) + b);
+      add(`prod_nz_${b}`, `0을 제외한 각 자릿수의 곱${fmtOffset(b)}`, (n) => digitsOf(n).filter(x => x !== 0).reduce((a, d) => a * d, 1) + b);
+    }
+    add('sum_plus_max', '각 자릿수의 합 + 가장 큰 자릿수', (n) => sumDigits(n) + Math.max(...digitsOf(n)));
+
+    // Category G: 홀짝 / 조건 분기 & 자릿수 카운팅 (26개)
+    add('collatz', '짝수면 ÷ 2, 홀수면 × 3 + 1', (n) => (n % 2 === 0 ? n / 2 : n * 3 + 1));
+    add('even_half_odd_p1', '짝수면 ÷ 2, 홀수면 + 1', (n) => (n % 2 === 0 ? n / 2 : n + 1));
+    add('even_half_odd_p3', '짝수면 ÷ 2, 홀수면 + 3', (n) => (n % 2 === 0 ? n / 2 : n + 3));
+    add('even_half_odd_p5', '짝수면 ÷ 2, 홀수면 + 5', (n) => (n % 2 === 0 ? n / 2 : n + 5));
+    add('even_half_odd_2p1', '짝수면 ÷ 2, 홀수면 × 2 + 1', (n) => (n % 2 === 0 ? n / 2 : n * 2 + 1));
+    add('even_p10_odd_m1', '짝수면 + 10, 홀수면 − 1', (n) => (n % 2 === 0 ? n + 10 : n - 1));
+    add('even_x2_odd_x3', '짝수면 × 2, 홀수면 × 3', (n) => (n % 2 === 0 ? n * 2 : n * 3));
+    add('even_x3_odd_x2', '짝수면 × 3, 홀수면 × 2', (n) => (n % 2 === 0 ? n * 3 : n * 2));
+    add('even_sum2_odd_sum3', '짝수면 (자릿수 합 × 2), 홀수면 (자릿수 합 × 3)', (n) => (n % 2 === 0 ? sumDigits(n) * 2 : sumDigits(n) * 3));
+    add('even_cnt_10_len', '(짝수 자릿수 개수 × 10) + 자릿수 개수', (n) => { const d = digitsOf(n); return d.filter(x => x % 2 === 0).length * 10 + d.length; });
+    add('odd_cnt_10_len', '(홀수 자릿수 개수 × 10) + 자릿수 개수', (n) => { const d = digitsOf(n); return d.filter(x => x % 2 !== 0).length * 10 + d.length; });
+    for (const a of [3, 5, 10]) {
+      for (const b of [0, 1, 2]) {
+        add(`even_cnt_${a}_${b}`, `짝수(0 포함) 자릿수 개수 × ${a}${fmtOffset(b)}`, (n) => digitsOf(n).filter(x => x % 2 === 0).length * a + b);
+        if (b !== 2) {
+          add(`odd_cnt_${a}_${b}`, `홀수 자릿수 개수 × ${a}${fmtOffset(b)}`, (n) => digitsOf(n).filter(x => x % 2 !== 0).length * a + b);
+        }
+      }
+    }
+
+    // Category H: 나머지(Modulo) & 몫 연산 (28개)
+    for (const m of [3, 4, 5, 6, 7, 8, 9, 10]) {
+      for (const a of [1, 2, 3]) {
+        const base = a === 1 ? `입력값을 ${m}으로 나눈 나머지` : `(입력값을 ${m}으로 나눈 나머지) × ${a}`;
+        add(`mod_${m}_${a}`, base, (n) => (n % m) * a);
+      }
+    }
+    add('div10_plus_mod10', '(10으로 나눈 몫) + (10으로 나눈 나머지)', (n) => Math.floor(n / 10) + (n % 10));
+    add('div10x2_plus_mod10', '(10으로 나눈 몫 × 2) + (10으로 나눈 나머지)', (n) => Math.floor(n / 10) * 2 + (n % 10));
+    add('div10_minus_mod10', '(10으로 나눈 몫) − (10으로 나눈 나머지)', (n) => Math.floor(n / 10) - (n % 10));
+    add('div5_plus_mod5', '(5로 나눈 몫) + (5로 나눈 나머지)', (n) => Math.floor(n / 5) + (n % 5));
+
+    return rules;
+  }
+
+  const BB_RULES = buildBlackBoxRules();
 
   const BB_TUTORIAL_RULE = {
     id: 'tut_plus_10',
@@ -1478,15 +1522,37 @@
     return loadGridState(activeDateStr, gridDiff).marks;
   }
 
-  function computeGridProgress(puzzle, marks) {
-    let resolved = 0;
-    const total = puzzle.size * puzzle.size;
-    for (let r = 0; r < puzzle.size; r++) {
-      for (let c = 0; c < puzzle.size; c++) {
-        if (marks[r][c] !== 0) resolved++;
-      }
+  function isGridSolved(puzzle, marks) {
+    const N = puzzle.size;
+    for (let r = 0; r < N; r++) {
+      let s = 0;
+      for (let c = 0; c < N; c++) if (marks[r][c] === 1) s += puzzle.nums[r][c];
+      if (s !== puzzle.rowTargets[r]) return false;
     }
-    return Math.round((resolved / total) * 100);
+    for (let c = 0; c < N; c++) {
+      let s = 0;
+      for (let r = 0; r < N; r++) if (marks[r][c] === 1) s += puzzle.nums[r][c];
+      if (s !== puzzle.colTargets[c]) return false;
+    }
+    return true;
+  }
+
+  function computeGridProgress(puzzle, marks, isCleared = false) {
+    if (isCleared) return 100;
+    const N = puzzle.size;
+    let satisfied = 0;
+    for (let r = 0; r < N; r++) {
+      let s = 0;
+      for (let c = 0; c < N; c++) if (marks[r][c] === 1) s += puzzle.nums[r][c];
+      if (s === puzzle.rowTargets[r]) satisfied++;
+    }
+    for (let c = 0; c < N; c++) {
+      let s = 0;
+      for (let r = 0; r < N; r++) if (marks[r][c] === 1) s += puzzle.nums[r][c];
+      if (s === puzzle.colTargets[c]) satisfied++;
+    }
+    const pct = Math.round((satisfied / (N * 2)) * 100);
+    return Math.min(95, pct);
   }
 
   function formatSec(sec) {
@@ -1566,110 +1632,111 @@
     return pct;
   }
 
-  function handleGridCellTap(r, c, cellEl) {
+  function handleGridCellTap(r, c) {
     const puzzle = getActiveGridPuzzle();
     const marks = getActiveGridMarks();
     if (!gridTutorialActive) {
       const st = loadGridState(activeDateStr, gridDiff);
       if (st.cleared) return;
     }
-    if (marks[r][c] !== 0) {
-      sfx.tap();
-      marks[r][c] = 0;
-      if (!gridTutorialActive) {
-        const st = loadGridState(activeDateStr, gridDiff);
-        st.marks = marks;
-        const pct = computeGridProgress(puzzle, marks);
-        const elapsed = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
-        st.timeline.push([elapsed, pct]);
-        saveGridState(st);
-      }
+
+    const desired = gridTool === 'keep' ? 1 : -1;
+    sfx.tap();
+    // 같은 도구로 이미 표시된 칸을 다시 누르면 취소(0), 아니면 자유롭게 표시 (실수 여부 비공개!)
+    marks[r][c] = (marks[r][c] === desired) ? 0 : desired;
+
+    if (gridTutorialActive) {
       renderGrid();
       return;
     }
 
-    const desired = gridTool === 'keep' ? 1 : -1;
-    const correctMark = puzzle.sol[r][c] ? 1 : -1;
+    const st = loadGridState(activeDateStr, gridDiff);
+    st.marks = marks;
+    const pct = computeGridProgress(puzzle, marks, false);
+    const elapsed = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
+    st.timeline.push([elapsed, pct]);
+    saveGridState(st);
+    renderGrid();
+  }
 
-    if (desired === correctMark) {
-      sfx.tap();
-      marks[r][c] = correctMark;
+  function handleGridSubmit() {
+    const puzzle = getActiveGridPuzzle();
+    const marks = getActiveGridMarks();
+    if (!gridTutorialActive) {
+      const st = loadGridState(activeDateStr, gridDiff);
+      if (st.cleared) return;
+    }
 
-      // Auto-resolve row/col if sum is uniquely complete? Keep clean manual/auto-check:
-      const pct = computeGridProgress(puzzle, marks);
+    if (isGridSolved(puzzle, marks)) {
+      // 남은 빈칸은 깔끔하게 지움 표시로 정리
+      for (let r = 0; r < puzzle.size; r++) {
+        for (let c = 0; c < puzzle.size; c++) {
+          if (marks[r][c] === 0) marks[r][c] = -1;
+        }
+      }
       if (gridTutorialActive) {
         renderGrid();
-        if (pct === 100) {
-          setTimeout(() => finishGridTutorial(), 350);
-        }
+        setTimeout(() => finishGridTutorial(), 300);
         return;
       }
-
       const st = loadGridState(activeDateStr, gridDiff);
       st.marks = marks;
-      const elapsed = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
-      st.timeline.push([elapsed, pct]);
-      if (pct === 100) {
-        st.cleared = true;
-        st.elapsedSec = elapsed;
-        celebrate();
-        updateHomeBadges();
-      }
+      st.cleared = true;
+      st.elapsedSec = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
+      st.timeline.push([st.elapsedSec, 100]);
       saveGridState(st);
+      celebrate();
+      updateHomeBadges();
       renderGrid();
     } else {
-      // Mistake!
       sfx.bad();
-      cellEl.classList.remove('animate-shake');
-      void cellEl.offsetWidth;
-      cellEl.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400', 'text-rose-700');
-      setTimeout(() => cellEl.classList.remove('bg-rose-100', 'border-rose-400', 'text-rose-700'), 420);
+      const board = document.getElementById('grid-board');
+      board.classList.remove('animate-shake');
+      void board.offsetWidth;
+      board.classList.add('animate-shake');
 
       if (gridTutorialActive) {
-        showToast(puzzle.sol[r][c] ? '이 숫자는 목표 합계에 꼭 필요한 숫자예요! (⭕ 남기기)' : '이 숫자는 지워야 합계가 맞아요! (✕ 지우기)');
+        showToast('아직 모든 행과 열의 목표 합계가 맞지 않았어요! ⭕ 남긴 숫자의 합을 확인해 보세요.');
         return;
       }
       const st = loadGridState(activeDateStr, gridDiff);
       st.mistakes += 1;
       saveGridState(st);
       updateGridMetaUI();
-      showToast('앗, 실수! 목표 합계를 다시 확인해 보세요.');
+      showToast('오답! 목표 합계가 맞지 않는 행이나 열이 있습니다. 다시 추리해 보세요.');
     }
   }
 
   function handleGridHint() {
     const puzzle = getActiveGridPuzzle();
     const marks = getActiveGridMarks();
-    const unresolved = [];
+    if (!gridTutorialActive && loadGridState(activeDateStr, gridDiff).cleared) return;
+
+    const candidates = [];
     for (let r = 0; r < puzzle.size; r++) {
       for (let c = 0; c < puzzle.size; c++) {
-        if (marks[r][c] === 0) unresolved.push([r, c]);
+        const expected = puzzle.sol[r][c] ? 1 : -1;
+        if (marks[r][c] !== expected) candidates.push([r, c, expected]);
       }
     }
-    if (!unresolved.length) return;
-    const [r, c] = unresolved[0];
-    marks[r][c] = puzzle.sol[r][c] ? 1 : -1;
-    sfx.good();
-
-    if (gridTutorialActive) {
-      renderGrid();
-      if (computeGridProgress(puzzle, marks) === 100) setTimeout(() => finishGridTutorial(), 350);
+    if (!candidates.length) {
+      showToast('모든 칸이 정답 상태입니다! [✅ 정답 확인]을 눌러주세요.');
       return;
     }
-    const st = loadGridState(activeDateStr, gridDiff);
-    st.marks = marks;
-    const pct = computeGridProgress(puzzle, marks);
-    const elapsed = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
-    st.timeline.push([elapsed, pct]);
-    if (pct === 100) {
-      st.cleared = true;
-      st.elapsedSec = elapsed;
-      celebrate();
-      updateHomeBadges();
+    const [r, c, expected] = candidates[0];
+    marks[r][c] = expected;
+    sfx.good();
+
+    if (!gridTutorialActive) {
+      const st = loadGridState(activeDateStr, gridDiff);
+      st.marks = marks;
+      const pct = computeGridProgress(puzzle, marks, false);
+      const elapsed = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
+      st.timeline.push([elapsed, pct]);
+      saveGridState(st);
     }
-    saveGridState(st);
     renderGrid();
-    showToast(`힌트: (${r + 1}행 ${c + 1}열)을 확인했습니다.`);
+    showToast(`힌트: (${r + 1}행 ${c + 1}열)을 ${expected === 1 ? '⭕ 남기기' : '✕ 지우기'}로 표시했습니다.`);
   }
 
   function updateGridMetaUI() {
@@ -1735,7 +1802,7 @@
       : 'tactile-btn py-3 rounded-xl font-extrabold text-sm border-2 bg-slate-50 text-slate-700 border-slate-200 flex items-center justify-center gap-1.5';
 
     // Progress bar
-    const pct = computeGridProgress(puzzle, marks);
+    const pct = computeGridProgress(puzzle, marks, !gridTutorialActive && st.cleared);
     document.getElementById('grid-my-pct').textContent = `${pct}%`;
     document.getElementById('grid-my-bar').style.width = `${pct}%`;
 
@@ -1756,17 +1823,19 @@
 
     // Column target headers
     for (let c = 0; c < N; c++) {
-      let keptSum = 0, allDone = true;
+      let keptSum = 0;
       for (let r = 0; r < N; r++) {
         if (marks[r][c] === 1) keptSum += puzzle.nums[r][c];
-        if (marks[r][c] === 0) allDone = false;
       }
-      const matched = keptSum === puzzle.colTargets[c] && allDone;
+      const matched = keptSum === puzzle.colTargets[c];
+      const over = keptSum > puzzle.colTargets[c];
       const th = document.createElement('div');
       th.className = `h-10 rounded-xl flex flex-col items-center justify-center font-mono text-sm font-black border transition ${
         matched
           ? 'bg-emerald-500 text-white border-emerald-600'
-          : 'bg-slate-100 text-slate-800 border-slate-200'
+          : over
+            ? 'bg-rose-100 text-rose-700 border-rose-300'
+            : 'bg-slate-100 text-slate-800 border-slate-200'
       }`;
       th.innerHTML = `<span>${puzzle.colTargets[c]}</span>`;
       gridEl.appendChild(th);
@@ -1774,18 +1843,20 @@
 
     // Rows
     for (let r = 0; r < N; r++) {
-      let keptSum = 0, allDone = true;
+      let keptSum = 0;
       for (let c = 0; c < N; c++) {
         if (marks[r][c] === 1) keptSum += puzzle.nums[r][c];
-        if (marks[r][c] === 0) allDone = false;
       }
-      const matched = keptSum === puzzle.rowTargets[r] && allDone;
+      const matched = keptSum === puzzle.rowTargets[r];
+      const over = keptSum > puzzle.rowTargets[r];
 
       const rh = document.createElement('div');
       rh.className = `h-12 sm:h-14 rounded-xl flex items-center justify-center font-mono text-sm font-black border transition ${
         matched
           ? 'bg-emerald-500 text-white border-emerald-600'
-          : 'bg-slate-100 text-slate-800 border-slate-200'
+          : over
+            ? 'bg-rose-100 text-rose-700 border-rose-300'
+            : 'bg-slate-100 text-slate-800 border-slate-200'
       }`;
       rh.textContent = puzzle.rowTargets[r];
       gridEl.appendChild(rh);
@@ -1800,7 +1871,7 @@
           'bg-white hover:bg-slate-50 text-slate-900 border-slate-300 shadow-xs'
         }`;
         btn.textContent = puzzle.nums[r][c];
-        btn.addEventListener('click', () => handleGridCellTap(r, c, btn));
+        btn.addEventListener('click', () => handleGridCellTap(r, c));
         gridEl.appendChild(btn);
       }
     }
@@ -2142,38 +2213,6 @@
     `;
   }
 
-  /* Feedback / Bug Tracker */
-  function renderFeedbackList() {
-    const items = storage.get('feedback_items', []);
-    const badge = document.getElementById('feedback-count-badge');
-    badge.textContent = items.length;
-    badge.classList.toggle('hidden', items.length === 0);
-
-    const listEl = document.getElementById('fb-list');
-    if (items.length === 0) {
-      listEl.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">아직 기록된 개선사항이나 버그가 없습니다.</div>';
-      return;
-    }
-    listEl.innerHTML = items.map((it, idx) => `
-      <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-        <div>
-          <span class="font-bold text-indigo-700 mr-1">[${it.tag}]</span>
-          <span class="text-slate-800">${it.text.replace(/</g, '&lt;')}</span>
-        </div>
-        <button data-del-fb="${idx}" class="text-slate-400 hover:text-rose-600 font-bold shrink-0">✕</button>
-      </div>
-    `).join('');
-    listEl.querySelectorAll('[data-del-fb]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.delFb);
-        const cur = storage.get('feedback_items', []);
-        cur.splice(idx, 1);
-        storage.set('feedback_items', cur);
-        renderFeedbackList();
-      });
-    });
-  }
-
   /* =========================================================
      7. EVENT LISTENERS & INITIALIZATION
   ========================================================= */
@@ -2196,31 +2235,12 @@
     if (val) switchDateSeed(val);
   });
 
-  document.getElementById('btn-feedback').addEventListener('click', () => {
-    renderFeedbackList();
-    document.getElementById('modal-feedback').classList.remove('hidden');
-  });
-  document.getElementById('fb-add-btn').addEventListener('click', () => {
-    const tag = document.getElementById('fb-tag').value;
-    const input = document.getElementById('fb-text');
-    const text = input.value.trim();
-    if (!text) return;
-    const cur = storage.get('feedback_items', []);
-    cur.unshift({ tag, text, date: activeDateStr });
-    storage.set('feedback_items', cur);
-    input.value = '';
-    renderFeedbackList();
+  document.getElementById('btn-contact').addEventListener('click', () => {
     sfx.tap();
+    document.getElementById('modal-contact').classList.remove('hidden');
   });
-  document.getElementById('fb-clear-btn').addEventListener('click', () => {
-    storage.set('feedback_items', []);
-    renderFeedbackList();
-  });
-  document.getElementById('fb-copy-btn').addEventListener('click', () => {
-    const cur = storage.get('feedback_items', []);
-    if (!cur.length) { showToast('복사할 메모가 없습니다.'); return; }
-    const md = cur.map(it => `- [${it.tag}] ${it.text}`).join('\n');
-    copyText(md, '개선사항 목록이 마크다운으로 복사되었습니다!');
+  document.getElementById('btn-copy-contact-email').addEventListener('click', () => {
+    copyText('cubeonsystem@naver.com', '이메일 주소가 복사되었습니다!');
   });
 
   document.querySelectorAll('[data-close-modal]').forEach(btn => {
@@ -2273,6 +2293,7 @@
   document.getElementById('grid-skip-tutorial').addEventListener('click', finishGridTutorial);
   document.getElementById('tool-keep').addEventListener('click', () => { gridTool = 'keep'; sfx.tap(); renderGrid(); });
   document.getElementById('tool-erase').addEventListener('click', () => { gridTool = 'erase'; sfx.tap(); renderGrid(); });
+  document.getElementById('grid-btn-submit').addEventListener('click', handleGridSubmit);
   document.getElementById('grid-btn-hint').addEventListener('click', handleGridHint);
   document.getElementById('grid-btn-ghost-toggle').addEventListener('click', () => {
     document.getElementById('modal-ghost').classList.remove('hidden');
@@ -2344,7 +2365,6 @@
 
   // Boot
   updateHeaderAndDateUI();
-  renderFeedbackList();
   updateCountdown();
   setInterval(updateCountdown, 1000);
   setView('home');
