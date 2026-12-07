@@ -672,15 +672,21 @@
 
       <!-- Leaderboard Table -->
       <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-          <span id="rank-table-title" class="text-xs font-extrabold text-slate-800">오늘의 순위표</span>
-          <span id="rank-table-criteria" class="text-[11px] font-medium text-slate-500">기준: 적은 실험 횟수순</span>
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+          <div class="flex items-center gap-2">
+            <span id="rank-table-title" class="text-xs font-extrabold text-slate-800">오늘의 순위표</span>
+            <span id="rank-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">로컬 기준</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="rank-table-criteria" class="text-[11px] font-medium text-slate-500">기준: 적은 실험 횟수순</span>
+            <button id="rank-refresh-btn" class="hidden tactile-btn px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-bold text-slate-700">🔄 새로고침</button>
+          </div>
         </div>
         <div id="rank-table-body" class="divide-y divide-slate-100">
           <!-- Rows populated dynamically -->
         </div>
-        <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500">
-          ℹ️ 무료 무서버 버전에서는 날짜별 기준 랭킹 보드와 내 로컬 기록이 함께 표시됩니다. 추후 무료 DB(Firebase/Supabase) 연결 시 실시간 전체 유저 랭킹으로 확장할 수 있습니다.
+        <div id="rank-footer-note" class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500">
+          ℹ️ 현재 로컬 기준 랭킹 모드입니다. Firebase Realtime Database URL을 연결하면 실제 접속자 전체 실시간 랭킹으로 자동 전환됩니다.
         </div>
       </div>
 
@@ -776,6 +782,8 @@
   'use strict';
 
   const SITE_URL = 'https://cubelogic55.github.io/logiclab/';
+  // 실시간 전체 유저 랭킹용 Firebase Realtime Database URL (예: 'https://logiclab-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app')
+  const LIVE_RANK_DB_URL = '';
 
   /* =========================================================
      1. STORAGE & SOUND UTILITIES (Sandbox-Safe)
@@ -1413,6 +1421,12 @@
         st.clearedAt = Date.now();
         st.emojis.push('🟩');
         saveDailyBBState(st);
+        const fails = (st.emojis || []).filter(e => e === '🟨').length;
+        submitLiveScore(activeDateStr, 'blackbox', {
+          tests: st.tests.length,
+          fails,
+          score: st.tests.length * 10 + fails * 5
+        });
         celebrate();
         renderBlackBox();
         updateHomeBadges();
@@ -1917,6 +1931,11 @@
       st.elapsedSec = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
       st.timeline.push([st.elapsedSec, 100]);
       saveGridState(st);
+      submitLiveScore(activeDateStr, `grid_${gridDiff}`, {
+        sec: st.elapsedSec,
+        mistakes: st.mistakes,
+        score: st.elapsedSec + st.mistakes * 25
+      });
       celebrate();
       updateHomeBadges();
       renderGrid();
@@ -2266,6 +2285,78 @@
     return storage.get('nickname', '나 (플레이어)');
   }
 
+  function getPlayerId() {
+    let pid = storage.get('player_id', null);
+    if (!pid) {
+      pid = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+      storage.set('player_id', pid);
+    }
+    return pid;
+  }
+
+  function hasLiveDB() {
+    return typeof LIVE_RANK_DB_URL === 'string' && LIVE_RANK_DB_URL.trim().startsWith('https://');
+  }
+
+  function cleanDbBase() {
+    return LIVE_RANK_DB_URL.trim().replace(/\/+$/, '');
+  }
+
+  async function submitLiveScore(dateStr, gameKey, payload) {
+    if (!hasLiveDB()) return;
+    try {
+      const pid = getPlayerId();
+      const url = `${cleanDbBase()}/rankings/${dateStr}/${gameKey}/${pid}.json`;
+      await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, name: getNickname(), pid, updatedAt: Date.now() })
+      });
+    } catch {}
+  }
+
+  async function syncMyClearedScoresForDate(dateStr) {
+    if (!hasLiveDB()) return;
+    const bb = loadDailyBBState(dateStr);
+    if (bb && bb.cleared) {
+      const fails = (bb.emojis || []).filter(e => e === '🟨').length;
+      await submitLiveScore(dateStr, 'blackbox', {
+        tests: bb.tests.length,
+        fails,
+        score: bb.tests.length * 10 + fails * 5
+      });
+    }
+    for (const diff of ['basic', 'hard']) {
+      const g = peekGridState(dateStr, diff);
+      if (g && g.cleared) {
+        await submitLiveScore(dateStr, `grid_${diff}`, {
+          sec: g.elapsedSec,
+          mistakes: g.mistakes,
+          score: g.elapsedSec + g.mistakes * 25
+        });
+      }
+    }
+  }
+
+  async function fetchLiveRanking(dateStr, gameKey) {
+    if (!hasLiveDB()) return null;
+    try {
+      const url = `${cleanDbBase()}/rankings/${dateStr}/${gameKey}.json`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || typeof data !== 'object') return [];
+      const myPid = getPlayerId();
+      return Object.entries(data).map(([pid, row]) => ({
+        ...row,
+        name: row.name || '익명',
+        isMe: pid === myPid
+      }));
+    } catch {
+      return null;
+    }
+  }
+
   function buildBenchmarkEntries(dateStr, tab) {
     const rng = createRng(`${dateStr}:ranking:${tab}`);
     const names = BENCHMARK_NAMES.slice().sort(() => rng() - 0.5).slice(0, 9);
@@ -2322,7 +2413,7 @@
     return { totalClears: bbClears + gbClears + ghClears, bbBest, gbBest, ghBest, noMissCount };
   }
 
-  function renderRanking() {
+  async function renderRanking() {
     const pNum = padNum(getPuzzleNumber(activeDateStr));
     document.getElementById('rank-puzzle-badge').textContent = `#${pNum}`;
     document.getElementById('rank-nickname-input').value = getNickname();
@@ -2334,9 +2425,7 @@
         : 'rank-tab py-2 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
     });
 
-    const entries = buildBenchmarkEntries(activeDateStr, activeRankTab);
     let myEntry = null;
-
     if (activeRankTab === 'blackbox') {
       document.getElementById('rank-table-title').textContent = `🧪 블랙박스 #${pNum} 데일리 랭킹`;
       document.getElementById('rank-table-criteria').textContent = '기준: 적은 실험 횟수순';
@@ -2368,7 +2457,37 @@
       }
     }
 
-    if (myEntry) entries.push(myEntry);
+    const modeBadge = document.getElementById('rank-mode-badge');
+    const refreshBtn = document.getElementById('rank-refresh-btn');
+    const footerNote = document.getElementById('rank-footer-note');
+    let entries = [];
+    let isLive = false;
+
+    if (hasLiveDB()) {
+      refreshBtn.classList.remove('hidden');
+      document.getElementById('rank-table-body').innerHTML = '<div class="p-6 text-center text-xs text-slate-400">실시간 랭킹을 불러오는 중...</div>';
+      const liveRows = await fetchLiveRanking(activeDateStr, activeRankTab);
+      if (liveRows !== null) {
+        isLive = true;
+        entries = liveRows.slice();
+        if (myEntry && !entries.some(e => e.isMe)) entries.push(myEntry);
+      }
+    } else {
+      refreshBtn.classList.add('hidden');
+    }
+
+    if (isLive) {
+      modeBadge.textContent = '🟢 실시간 전체 유저';
+      modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      footerNote.textContent = '🟢 실제 접속자들의 실시간 기록이 반영되는 글로벌 데일리 랭킹입니다.';
+    } else {
+      modeBadge.textContent = '로컬 기준';
+      modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+      footerNote.textContent = 'ℹ️ 현재 로컬 기준 랭킹 모드입니다. Firebase Realtime Database URL을 연결하면 실제 접속자 전체 실시간 랭킹으로 자동 전환됩니다.';
+      entries = buildBenchmarkEntries(activeDateStr, activeRankTab);
+      if (myEntry) entries.push(myEntry);
+    }
+
     entries.sort((a, b) => a.score - b.score || (a.isMe ? -1 : 1));
 
     const summaryEl = document.getElementById('rank-my-summary');
@@ -2407,7 +2526,9 @@
     }
 
     const bodyEl = document.getElementById('rank-table-body');
-    bodyEl.innerHTML = entries.map((e, idx) => {
+    if (entries.length === 0) {
+      bodyEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">아직 오늘 클리어한 플레이어가 없습니다. 첫 번째 1등에 도전해 보세요! 🏆</div>';
+    } else bodyEl.innerHTML = entries.map((e, idx) => {
       const rank = idx + 1;
       const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `<span class="text-slate-400 font-mono">${rank}</span>`;
       const safeName = String(e.name).replace(/</g, '&lt;');
@@ -2609,11 +2730,16 @@
       renderRanking();
     });
   });
-  document.getElementById('rank-nickname-save').addEventListener('click', () => {
+  document.getElementById('rank-refresh-btn').addEventListener('click', () => {
+    sfx.tap();
+    renderRanking();
+  });
+  document.getElementById('rank-nickname-save').addEventListener('click', async () => {
     const val = document.getElementById('rank-nickname-input').value.trim();
     if (!val) { showToast('닉네임을 입력해 주세요.'); return; }
     storage.set('nickname', val);
     sfx.good();
+    await syncMyClearedScoresForDate(activeDateStr);
     renderRanking();
     showToast(`닉네임이 "${val}"(으)로 저장되었습니다.`);
   });
