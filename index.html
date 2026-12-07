@@ -361,13 +361,28 @@
         </p>
       </div>
 
-      <!-- 1:1 Duel Turn Banner -->
-      <div id="bb-duel-banner" class="hidden bg-slate-900 text-white rounded-2xl p-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span id="bb-duel-turn-pill" class="px-2.5 py-1 rounded-lg text-xs font-black bg-indigo-500 text-white">P1 차례</span>
-          <span class="text-xs text-slate-300">숫자 1개 실험 또는 [정답 도전] (틀리면 즉시 패배!)</span>
+      <!-- 1:1 Duel Turn Banner (AI Rival or Pass-and-Play 2P) -->
+      <div id="bb-duel-banner" class="hidden bg-slate-900 text-white rounded-2xl p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="bb-duel-turn-pill" class="px-2.5 py-1 rounded-lg text-xs font-black bg-indigo-500 text-white">내 차례</span>
+            <span id="bb-duel-submsg" class="text-xs text-slate-300">AI보다 먼저 규칙을 찾아 [정답 도전]하세요!</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="bb-duel-type-ai" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-indigo-600 text-white">🤖 AI 대결</button>
+            <button id="bb-duel-type-2p" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white/10 text-slate-300">👥 2인</button>
+            <button id="bb-duel-restart" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white">새 대결</button>
+          </div>
         </div>
-        <button id="bb-duel-restart" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white">새 대결</button>
+        <div id="bb-ai-gauge-wrap" class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-rose-300 font-bold">🤖 AI 알파로직 규칙 해독률</span>
+            <span id="bb-ai-gauge-pct" class="font-mono font-bold text-rose-300">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="bb-ai-gauge-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Black Box Machine Visual -->
@@ -485,6 +500,19 @@
           <button data-key="clear" class="bb-key tactile-btn h-10 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm border border-slate-200">전체 지움</button>
           <button data-key="back" class="bb-key tactile-btn h-10 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200">⌫ 지우기</button>
         </div>
+        <!-- Give Up / Reveal Rule Bar -->
+        <div id="bb-giveup-area" class="pt-1 border-t border-slate-100 flex items-center justify-end">
+          <button id="bb-btn-giveup" class="text-xs font-bold text-slate-400 hover:text-rose-600 transition py-1 px-2">
+            🏳️ 포기하고 규칙 보기
+          </button>
+          <div id="bb-giveup-confirm" class="hidden w-full flex items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+            <span class="text-[11px] font-bold text-rose-800">포기하고 숨겨진 규칙을 확인할까요? (랭킹 미등록)</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="bb-giveup-yes" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold">규칙 보기</button>
+              <button id="bb-giveup-no" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">취소</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -526,7 +554,7 @@
         <div class="flex items-center justify-between text-[11px] font-bold">
           <span class="text-indigo-700">내 진행률 <strong id="grid-my-pct">0%</strong></span>
           <div class="flex items-center gap-2">
-            <span id="grid-fairness-note" class="text-[10px] text-slate-400">🛡️ 리셋방지 작동중</span>
+            <span id="grid-fairness-note" title="게임을 시작한 뒤 새로고침(F5)을 해도 시간이 00:00으로 초기화되지 않고 이어집니다." class="text-[10px] text-slate-400">🛡️ 새로고침 시 시간 유지</span>
             <button id="grid-btn-ghost-toggle" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-[11px] font-bold">
               👻 고스트 대결
             </button>
@@ -683,16 +711,22 @@
   <div id="modal-ghost" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 animate-pop">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base text-slate-900">👻 고스트 도전장 대결</h3>
+        <h3 class="font-extrabold text-base text-slate-900">👻 1:1 고스트 스피드 대결</h3>
         <button data-close-modal="modal-ghost" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
       </div>
-      <p class="text-xs text-slate-600">
-        친구가 보낸 고스트 도전장 코드를 붙여넣거나, 오늘의 AI 기준 고스트(상위 15% 속도)와 바로 대결해 보세요.
-      </p>
-      <textarea id="ghost-code-input" rows="2" placeholder="예: LG|2026-12-03|basic|72|0|..." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-indigo-500"></textarea>
+      <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 text-xs text-indigo-900 space-y-1">
+        <div class="font-extrabold">어떻게 대결하나요?</div>
+        <p class="text-[11px] leading-relaxed text-indigo-800">
+          친구가 퍼즐을 푼 뒤 보내준 <strong>도전장 링크(또는 코드)</strong>를 아래에 붙여넣으면, 게임 화면 상단에 <strong>내 진행률(파란 바) vs 친구의 실제 풀이 속도(빨간 바)</strong>가 나란히 나타나 1:1 레이스를 펼칠 수 있습니다!
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold text-slate-700">친구 도전장 링크 또는 코드 붙여넣기</label>
+        <textarea id="ghost-code-input" rows="2" placeholder="친구가 보낸 초대 메시지, 링크(?ghost=...) 또는 GHOST-... 코드를 그대로 붙여넣으세요" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
       <div class="flex gap-2">
-        <button id="btn-start-code-ghost" class="tactile-btn flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">코드로 대결 시작</button>
-        <button id="btn-start-bot-ghost" class="tactile-btn flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs">오늘의 라이벌 대결</button>
+        <button id="btn-start-code-ghost" class="tactile-btn flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs border-b-4 border-indigo-800">⚔️ 친구 기록과 대결</button>
+        <button id="btn-start-bot-ghost" class="tactile-btn flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs border-b-4 border-rose-700">🤖 AI 라이벌과 대결</button>
       </div>
     </div>
   </div>
@@ -1050,6 +1084,8 @@
   let bbVerifyIndex = 0;
 
   let bbDuelState = null;
+  let bbDuelType = 'ai'; // 'ai' | '2p'
+  let bbAiTimer = null;
 
   function getDailyBBKey(dateStr) { return `bb_daily_${dateStr}`; }
 
@@ -1069,6 +1105,7 @@
         tests: [], // {in, out}
         emojis: [], // '🟦' for test, '🟨' for fail verify, '🟩' for clear
         cleared: false,
+        gaveUp: false,
         clearedAt: null
       };
       storage.set(key, st);
@@ -1080,20 +1117,60 @@
     storage.set(getDailyBBKey(st.date), st);
   }
 
-  function initDuelBB() {
+  function initDuelBB(type = bbDuelType) {
+    clearTimeout(bbAiTimer);
+    bbDuelType = type;
     const seed = 'duel:' + Date.now() + ':' + Math.random();
     const rng = createRng(seed);
     const rule = BB_RULES[Math.floor(rng() * BB_RULES.length)];
     bbDuelState = {
+      type: bbDuelType,
       rule,
-      turn: 1, // 1 or 2
+      turn: 1, // 1=나/P1, 2=AI/P2
+      aiThinking: false,
+      aiConfidence: 0,
+      aiMaxTurns: 4 + Math.floor(rng() * 3), // AI solves after 4~6 AI turns
+      aiTurnsDone: 0,
       tests: [], // {in, out, player}
       winner: null,
+      gaveUp: false,
       loserReason: ''
     };
     bbVerifying = false;
     bbInputStr = '';
     renderBlackBox();
+  }
+
+  function triggerAiDuelTurn() {
+    if (!bbDuelState || bbDuelState.type !== 'ai' || bbDuelState.winner || bbDuelState.gaveUp) return;
+    bbDuelState.aiThinking = true;
+    renderBlackBox();
+
+    bbAiTimer = setTimeout(() => {
+      if (!bbDuelState || bbDuelState.winner || bbDuelState.gaveUp) return;
+      bbDuelState.aiThinking = false;
+      bbDuelState.aiTurnsDone += 1;
+      bbDuelState.aiConfidence = Math.min(100, Math.round((bbDuelState.aiTurnsDone / bbDuelState.aiMaxTurns) * 100));
+
+      if (bbDuelState.aiConfidence >= 100) {
+        bbDuelState.winner = 2;
+        bbDuelState.loserReason = '🤖 AI 알파로직이 먼저 규칙을 해독해 3연속 검증에 성공했습니다!';
+        sfx.bad();
+        renderBlackBox();
+        return;
+      }
+
+      const used = new Set(bbDuelState.tests.map(t => t.in));
+      const probes = [10, 24, 37, 52, 68, 85, 104, 129, 246, 315, 482, 709];
+      let pick = probes.find(p => !used.has(p));
+      if (!pick) pick = 11 + Math.floor(Math.random() * 250);
+      const out = bbDuelState.rule.fn(pick);
+      bbDuelState.tests.push({ in: pick, out, player: 2 });
+      bbDuelState.turn = 1;
+      sfx.tap();
+      renderBlackBox(pick, out);
+      showToast(`🤖 AI가 숫자 ${pick}을 실험했습니다 (결과: ${out})`);
+    }, 850);
   }
 
   function getActiveBBRule() {
@@ -1155,8 +1232,8 @@
 
   function handleBBKey(key) {
     const dailySt = loadDailyBBState(activeDateStr);
-    if (!bbTutorialActive && bbMode === 'daily' && dailySt.cleared) return;
-    if (!bbTutorialActive && bbMode === 'duel' && bbDuelState.winner) return;
+    if (!bbTutorialActive && bbMode === 'daily' && (dailySt.cleared || dailySt.gaveUp)) return;
+    if (!bbTutorialActive && bbMode === 'duel' && (bbDuelState.winner || bbDuelState.gaveUp || bbDuelState.aiThinking)) return;
 
     sfx.tap();
     if (key === 'clear') {
@@ -1234,11 +1311,14 @@
     }
 
     if (bbMode === 'duel') {
-      if (bbDuelState.winner) return;
+      if (bbDuelState.winner || bbDuelState.gaveUp || bbDuelState.aiThinking) return;
       bbDuelState.tests.push({ in: val, out, player: bbDuelState.turn });
       bbDuelState.turn = bbDuelState.turn === 1 ? 2 : 1;
       bbInputStr = '';
       renderBlackBox(val, out);
+      if (bbDuelState.type === 'ai' && bbDuelState.turn === 2) {
+        triggerAiDuelTurn();
+      }
       return;
     }
 
@@ -1310,7 +1390,8 @@
         }
         if (bbMode === 'duel') {
           bbDuelState.winner = bbDuelState.turn;
-          bbDuelState.loserReason = `P${bbDuelState.turn}이(가) 3연속 검증에 성공해 승리했습니다!`;
+          const who = bbDuelState.type === 'ai' ? '내가 AI 알파로직보다 먼저' : `P${bbDuelState.turn}이(가)`;
+          bbDuelState.loserReason = `${who} 3연속 검증에 성공해 승리했습니다!`;
           celebrate();
           renderBlackBox();
           return;
@@ -1347,7 +1428,11 @@
         const loser = bbDuelState.turn;
         const winner = loser === 1 ? 2 : 1;
         bbDuelState.winner = winner;
-        bbDuelState.loserReason = `P${loser}이(가) 정답 도전에 실패하여(정답: ${expected}) P${winner}이(가) 즉시 승리했습니다!`;
+        if (bbDuelState.type === 'ai') {
+          bbDuelState.loserReason = `정답 도전에 실패하여(정답: ${expected}) 🤖 AI 알파로직이 승리했습니다!`;
+        } else {
+          bbDuelState.loserReason = `P${loser}이(가) 정답 도전에 실패하여(정답: ${expected}) P${winner}이(가) 즉시 승리했습니다!`;
+        }
         renderBlackBox();
         return;
       }
@@ -1388,11 +1473,32 @@
     else titleEl.textContent = `BLACK BOX #${pNum}`;
 
     if (bbMode === 'duel' && bbDuelState) {
+      const isAi = bbDuelState.type === 'ai';
       const pill = document.getElementById('bb-duel-turn-pill');
-      pill.textContent = bbDuelState.winner ? `🏆 P${bbDuelState.winner} 승리` : `P${bbDuelState.turn} 차례`;
-      pill.className = bbDuelState.turn === 1
+      const submsg = document.getElementById('bb-duel-submsg');
+      if (bbDuelState.winner) {
+        pill.textContent = isAi ? (bbDuelState.winner === 1 ? '🏆 나의 승리!' : '🤖 AI 승리') : `🏆 P${bbDuelState.winner} 승리`;
+      } else if (bbDuelState.gaveUp) {
+        pill.textContent = '🏳️ 대결 포기';
+      } else if (isAi) {
+        pill.textContent = bbDuelState.aiThinking ? '🤖 AI 고민 중...' : '내 차례';
+      } else {
+        pill.textContent = `P${bbDuelState.turn} 차례`;
+      }
+      pill.className = (bbDuelState.turn === 1 && !bbDuelState.aiThinking)
         ? 'px-2.5 py-1 rounded-lg text-xs font-black bg-indigo-500 text-white'
         : 'px-2.5 py-1 rounded-lg text-xs font-black bg-rose-500 text-white';
+      submsg.textContent = isAi ? 'AI 해독률 100% 전에 [정답 도전]하세요! (오답 시 즉시 패배)' : '번갈아 숫자 1개 실험 또는 [정답 도전] (틀리면 즉시 패배!)';
+
+      document.getElementById('bb-duel-type-ai').className = isAi
+        ? 'text-[11px] font-bold px-2 py-1 rounded-lg bg-indigo-600 text-white'
+        : 'text-[11px] font-bold px-2 py-1 rounded-lg bg-white/10 text-slate-300';
+      document.getElementById('bb-duel-type-2p').className = !isAi
+        ? 'text-[11px] font-bold px-2 py-1 rounded-lg bg-indigo-600 text-white'
+        : 'text-[11px] font-bold px-2 py-1 rounded-lg bg-white/10 text-slate-300';
+      document.getElementById('bb-ai-gauge-wrap').classList.toggle('hidden', !isAi);
+      document.getElementById('bb-ai-gauge-pct').textContent = `${bbDuelState.aiConfidence}%`;
+      document.getElementById('bb-ai-gauge-bar').style.width = `${bbDuelState.aiConfidence}%`;
     }
 
     // LEDs
@@ -1456,7 +1562,8 @@
       histSum.textContent = `총 ${tests.length}회 실험`;
       histList.innerHTML = tests.slice().reverse().map((t, revIdx) => {
         const num = tests.length - revIdx;
-        const pBadge = t.player ? `<span class="text-[10px] font-black px-1 rounded ${t.player === 1 ? 'bg-indigo-100 text-indigo-700' : 'bg-rose-100 text-rose-700'}">P${t.player}</span>` : `<span class="text-[10px] text-slate-400">#${num}</span>`;
+        const pLabel = t.player === 1 ? (bbDuelState && bbDuelState.type === 'ai' ? '나' : 'P1') : (bbDuelState && bbDuelState.type === 'ai' ? '🤖AI' : 'P2');
+        const pBadge = t.player ? `<span class="text-[10px] font-black px-1 rounded ${t.player === 1 ? 'bg-indigo-100 text-indigo-700' : 'bg-rose-100 text-rose-700'}">${pLabel}</span>` : `<span class="text-[10px] text-slate-400">#${num}</span>`;
         return `
           <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs">
             ${pBadge}
@@ -1467,27 +1574,57 @@
       }).join('');
     }
 
+    // Give-up button visibility (hidden during tutorial)
+    document.getElementById('bb-giveup-area').classList.toggle('hidden', bbTutorialActive);
+    document.getElementById('bb-giveup-confirm').classList.add('hidden');
+    document.getElementById('bb-btn-giveup').classList.remove('hidden');
+
     // Result card & keypad visibility
     const resCard = document.getElementById('bb-result-card');
     const keypadWrap = document.getElementById('bb-keypad-wrap');
-    const isFinished = !bbTutorialActive && ((bbMode === 'daily' && dailySt.cleared) || (bbMode === 'duel' && bbDuelState && bbDuelState.winner));
+    const isDailyEnded = bbMode === 'daily' && (dailySt.cleared || dailySt.gaveUp);
+    const isDuelEnded = bbMode === 'duel' && bbDuelState && (bbDuelState.winner || bbDuelState.gaveUp);
+    const isFinished = !bbTutorialActive && (isDailyEnded || isDuelEnded);
     resCard.classList.toggle('hidden', !isFinished);
     keypadWrap.classList.toggle('hidden', isFinished);
 
     if (isFinished) {
       const rule = getActiveBBRule();
-      document.getElementById('bb-result-rule').textContent = `숨겨진 규칙: ${rule.desc}`;
+      const ex1 = rule.fn(14), ex2 = rule.fn(35);
+      document.getElementById('bb-result-rule').textContent = `숨겨진 규칙: ${rule.desc} (예: 14 ➔ ${ex1}, 35 ➔ ${ex2})`;
       if (bbMode === 'daily') {
-        const rank = bbRankFromTests(dailySt.tests.length);
-        const emojiBar = dailySt.emojis.join('');
-        const shareStr = `🧪 블랙박스 #${pNum} | ${dailySt.tests.length}번의 실험 만에 규칙 해독 (${rank}) ${emojiBar}`;
-        document.getElementById('bb-result-title').textContent = '🎉 오늘의 블랙박스 해독 완료!';
-        document.getElementById('bb-result-rank').textContent = rank;
-        document.getElementById('bb-share-preview').textContent = shareStr;
+        if (dailySt.gaveUp && !dailySt.cleared) {
+          resCard.className = 'bg-slate-100 border-2 border-slate-300 rounded-2xl p-4 space-y-3 animate-pop';
+          document.getElementById('bb-result-title').textContent = '🏳️ 오늘의 블랙박스 규칙 공개';
+          document.getElementById('bb-result-rank').textContent = '포기';
+          document.getElementById('bb-share-preview').textContent = `🧪 블랙박스 #${pNum} | ${dailySt.tests.length}회 실험 후 규칙 확인 (내일 다시 도전!)`;
+        } else {
+          resCard.className = 'bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-3 animate-pop';
+          const rank = bbRankFromTests(dailySt.tests.length);
+          const emojiBar = dailySt.emojis.join('');
+          const shareStr = `🧪 블랙박스 #${pNum} | ${dailySt.tests.length}번의 실험 만에 규칙 해독 (${rank}) ${emojiBar}`;
+          document.getElementById('bb-result-title').textContent = '🎉 오늘의 블랙박스 해독 완료!';
+          document.getElementById('bb-result-rank').textContent = rank;
+          document.getElementById('bb-share-preview').textContent = shareStr;
+        }
       } else {
-        document.getElementById('bb-result-title').textContent = `🏆 P${bbDuelState.winner} 승리!`;
-        document.getElementById('bb-result-rank').textContent = '1:1 대전';
-        document.getElementById('bb-share-preview').textContent = `${bbDuelState.loserReason} (총 ${bbDuelState.tests.length}회 실험)`;
+        if (bbDuelState.gaveUp) {
+          resCard.className = 'bg-slate-100 border-2 border-slate-300 rounded-2xl p-4 space-y-3 animate-pop';
+          document.getElementById('bb-result-title').textContent = '🏳️ 1:1 대결 포기 — 규칙 공개';
+          document.getElementById('bb-result-rank').textContent = '1:1 대전';
+          document.getElementById('bb-share-preview').textContent = `대결을 포기했습니다. 위 [새 대결] 버튼으로 새 규칙에 바로 도전해 보세요!`;
+        } else {
+          const isAi = bbDuelState.type === 'ai';
+          const iWon = !isAi || bbDuelState.winner === 1;
+          resCard.className = iWon
+            ? 'bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-3 animate-pop'
+            : 'bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 space-y-3 animate-pop';
+          document.getElementById('bb-result-title').textContent = isAi
+            ? (bbDuelState.winner === 1 ? '🏆 AI를 이겼습니다!' : '🤖 AI 알파로직 승리!')
+            : `🏆 P${bbDuelState.winner} 승리!`;
+          document.getElementById('bb-result-rank').textContent = isAi ? 'AI 1:1' : '2인 대전';
+          document.getElementById('bb-share-preview').textContent = `${bbDuelState.loserReason} (총 ${bbDuelState.tests.length}회 실험)`;
+        }
       }
     }
   }
@@ -1560,20 +1697,27 @@
 
   function getGridStateKey(dateStr, diff) { return `grid_${dateStr}_${diff}`; }
 
-  function loadGridState(dateStr, diff) {
+  function peekGridState(dateStr, diff) {
+    return storage.get(getGridStateKey(dateStr, diff), null);
+  }
+
+  function loadGridState(dateStr, diff, shouldStart = false) {
     const key = getGridStateKey(dateStr, diff);
     let st = storage.get(key, null);
     if (!st) {
       st = {
         date: dateStr,
         diff,
-        firstOpenedAt: Date.now(), // Anti-cheat: never resets on refresh!
-        marks: Array.from({ length: 5 }, () => Array(5).fill(0)), // 0=blank, 1=keep, -1=erase
+        firstOpenedAt: shouldStart ? Date.now() : null, // Starts ONLY when grid actually opens!
+        marks: Array.from({ length: 5 }, () => Array(5).fill(0)),
         mistakes: 0,
         cleared: false,
         elapsedSec: 0,
-        timeline: [[0, 0]] // [sec, pct]
+        timeline: [[0, 0]]
       };
+      if (shouldStart) storage.set(key, st);
+    } else if (shouldStart && !st.firstOpenedAt && !st.cleared) {
+      st.firstOpenedAt = Date.now();
       storage.set(key, st);
     }
     return st;
@@ -1678,9 +1822,11 @@
   }
 
   function decodeGhostCode(code) {
-    let raw = code.trim();
+    let raw = String(code || '').trim();
+    const match = raw.match(/GHOST-[A-Za-z0-9+/=]+/);
+    if (match) raw = match[0];
     if (raw.startsWith('GHOST-')) {
-      raw = decodeURIComponent(escape(atob(raw.slice(6))));
+      try { raw = decodeURIComponent(escape(atob(raw.slice(6)))); } catch { return null; }
     }
     const parts = raw.split('|');
     if (parts[0] !== 'LG' || parts.length < 6) return null;
@@ -1724,7 +1870,7 @@
       return;
     }
 
-    const st = loadGridState(activeDateStr, gridDiff);
+    const st = loadGridState(activeDateStr, gridDiff, true);
     st.marks = marks;
     const pct = computeGridProgress(puzzle, marks, false);
     const elapsed = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
@@ -1753,7 +1899,7 @@
         setTimeout(() => finishGridTutorial(), 300);
         return;
       }
-      const st = loadGridState(activeDateStr, gridDiff);
+      const st = loadGridState(activeDateStr, gridDiff, true);
       st.marks = marks;
       st.cleared = true;
       st.elapsedSec = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
@@ -1773,7 +1919,7 @@
         showToast('아직 모든 행과 열의 목표 합계가 맞지 않았어요! ⭕ 남긴 숫자의 합을 확인해 보세요.');
         return;
       }
-      const st = loadGridState(activeDateStr, gridDiff);
+      const st = loadGridState(activeDateStr, gridDiff, true);
       st.mistakes += 1;
       saveGridState(st);
       updateGridMetaUI();
@@ -1802,7 +1948,7 @@
     sfx.good();
 
     if (!gridTutorialActive) {
-      const st = loadGridState(activeDateStr, gridDiff);
+      const st = loadGridState(activeDateStr, gridDiff, true);
       st.marks = marks;
       const pct = computeGridProgress(puzzle, marks, false);
       const elapsed = Math.floor((Date.now() - st.firstOpenedAt) / 1000);
@@ -1814,8 +1960,8 @@
   }
 
   function updateGridMetaUI() {
-    const st = loadGridState(activeDateStr, gridDiff);
-    const elapsed = st.cleared ? st.elapsedSec : Math.floor((Date.now() - st.firstOpenedAt) / 1000);
+    const st = loadGridState(activeDateStr, gridDiff, currentView === 'grid' && !gridTutorialActive);
+    const elapsed = st.cleared ? st.elapsedSec : (st.firstOpenedAt ? Math.floor((Date.now() - st.firstOpenedAt) / 1000) : 0);
     document.getElementById('grid-timer').textContent = gridTutorialActive ? '연습' : formatSec(elapsed);
 
     const missEl = document.getElementById('grid-miss-badge');
@@ -1852,8 +1998,8 @@
 
   function renderGrid() {
     const puzzle = getActiveGridPuzzle();
-    const marks = getActiveGridMarks();
-    const st = loadGridState(activeDateStr, gridDiff);
+    const st = loadGridState(activeDateStr, gridDiff, currentView === 'grid' && !gridTutorialActive);
+    const marks = gridTutorialActive ? getActiveGridMarks() : st.marks;
 
     // Diff buttons
     document.getElementById('grid-diff-basic').className = gridDiff === 'basic'
@@ -1992,7 +2138,8 @@
         renderBlackBox();
       }
     } else if (view === 'grid') {
-      if (!storage.get('grid_tut_done', false) && loadGridState(activeDateStr, gridDiff).timeline.length <= 1) {
+      const existingG = peekGridState(activeDateStr, gridDiff);
+      if (!storage.get('grid_tut_done', false) && (!existingG || existingG.timeline.length <= 1)) {
         startGridTutorial();
       } else {
         renderGrid();
@@ -2029,15 +2176,15 @@
       bbBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
     }
 
-    const gBasic = loadGridState(activeDateStr, 'basic');
-    const gHard = loadGridState(activeDateStr, 'hard');
+    const gBasic = peekGridState(activeDateStr, 'basic');
+    const gHard = peekGridState(activeDateStr, 'hard');
     const gBadge = document.getElementById('home-grid-status');
-    const doneCount = (gBasic.cleared ? 1 : 0) + (gHard.cleared ? 1 : 0);
+    const doneCount = ((gBasic && gBasic.cleared) ? 1 : 0) + ((gHard && gHard.cleared) ? 1 : 0);
     if (doneCount === 2) {
       gBadge.textContent = '모두 클리어 💎';
       gBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
     } else if (doneCount === 1) {
-      gBadge.textContent = gBasic.cleared ? '기본 완료' : '하드 완료';
+      gBadge.textContent = (gBasic && gBasic.cleared) ? '기본 완료' : '하드 완료';
       gBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800';
     } else {
       gBadge.textContent = '미도전';
@@ -2197,8 +2344,8 @@
       const label = diff === 'hard' ? '🔥 로직 그리드 (하드)' : '🧩 로직 그리드 (기본)';
       document.getElementById('rank-table-title').textContent = `${label} #${pNum} 데일리 랭킹`;
       document.getElementById('rank-table-criteria').textContent = '기준: 최단 시간 (실수 +25초)';
-      const st = loadGridState(activeDateStr, diff);
-      if (st.cleared) {
+      const st = peekGridState(activeDateStr, diff);
+      if (st && st.cleared) {
         myEntry = {
           name: getNickname(),
           sec: st.elapsedSec,
@@ -2339,7 +2486,35 @@
   document.getElementById('bb-mode-duel').addEventListener('click', () => {
     bbMode = 'duel'; bbTutorialActive = false; if (!bbDuelState) initDuelBB(); else renderBlackBox();
   });
-  document.getElementById('bb-duel-restart').addEventListener('click', initDuelBB);
+  document.getElementById('bb-duel-restart').addEventListener('click', () => initDuelBB(bbDuelType));
+  document.getElementById('bb-duel-type-ai').addEventListener('click', () => initDuelBB('ai'));
+  document.getElementById('bb-duel-type-2p').addEventListener('click', () => initDuelBB('2p'));
+  document.getElementById('bb-btn-giveup').addEventListener('click', () => {
+    sfx.tap();
+    document.getElementById('bb-btn-giveup').classList.add('hidden');
+    document.getElementById('bb-giveup-confirm').classList.remove('hidden');
+  });
+  document.getElementById('bb-giveup-no').addEventListener('click', () => {
+    sfx.tap();
+    document.getElementById('bb-giveup-confirm').classList.add('hidden');
+    document.getElementById('bb-btn-giveup').classList.remove('hidden');
+  });
+  document.getElementById('bb-giveup-yes').addEventListener('click', () => {
+    sfx.bad();
+    bbVerifying = false;
+    bbInputStr = '';
+    if (bbMode === 'duel' && bbDuelState) {
+      clearTimeout(bbAiTimer);
+      bbDuelState.aiThinking = false;
+      bbDuelState.gaveUp = true;
+    } else {
+      const st = loadDailyBBState(activeDateStr);
+      st.gaveUp = true;
+      saveDailyBBState(st);
+      updateHomeBadges();
+    }
+    renderBlackBox();
+  });
   document.getElementById('bb-btn-tutorial').addEventListener('click', startBBTutorial);
   document.getElementById('bb-skip-tutorial').addEventListener('click', finishBBTutorial);
   document.getElementById('bb-btn-test').addEventListener('click', handleBBExperiment);
@@ -2404,7 +2579,10 @@
   document.getElementById('grid-btn-copy-ghost').addEventListener('click', () => {
     const st = loadGridState(activeDateStr, gridDiff);
     const code = encodeGhostCode(st);
-    copyText(code, '👻 고스트 도전장 코드가 복사되었습니다! 친구에게 보내보세요.');
+    const pNum = padNum(getPuzzleNumber(activeDateStr));
+    const diffLabel = gridDiff === 'hard' ? '하드' : '기본';
+    const inviteMsg = `👻 로직 그리드 #${pNum} (${diffLabel}) 1:1 고스트 도전장!\n내 기록(${formatSec(st.elapsedSec)}${st.mistakes === 0 ? ' · 노미스 💎' : ''})에 도전해 보세요!\n${SITE_URL}?ghost=${encodeURIComponent(code)}`;
+    copyText(inviteMsg, '👻 친구에게 바로 보낼 수 있는 고스트 도전장 링크가 복사되었습니다!');
   });
   document.getElementById('grid-btn-go-rank').addEventListener('click', () => {
     activeRankTab = gridDiff === 'hard' ? 'grid_hard' : 'grid_basic';
@@ -2439,11 +2617,32 @@
     }
   });
 
-  // Boot
+  // Boot (+ auto-load ?ghost=... challenge link if present)
   updateHeaderAndDateUI();
   updateCountdown();
   setInterval(updateCountdown, 1000);
-  setView('home');
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const ghostParam = params.get('ghost');
+    if (ghostParam) {
+      const parsed = decodeGhostCode(ghostParam);
+      if (parsed) {
+        activeDateStr = parsed.date;
+        gridDiff = parsed.diff;
+        activeGhost = parsed;
+        updateHeaderAndDateUI();
+        gridTutorialActive = false;
+        setView('grid');
+        showToast(`👻 ${parsed.name} 도전장 도착! 실시간 대결을 시작합니다.`);
+      } else {
+        setView('home');
+      }
+    } else {
+      setView('home');
+    }
+  } catch {
+    setView('home');
+  }
 })();
 </script>
 </body>
