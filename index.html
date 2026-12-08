@@ -3430,9 +3430,9 @@
     }
   }
 
-  let dialoguePlayAbort = false;
+  let dialogueSessionId = 0;
   function stopEnglishSpeech() {
-    dialoguePlayAbort = true;
+    dialogueSessionId++;
     try {
       if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -3446,7 +3446,7 @@
         return;
       }
       stopEnglishSpeech();
-      dialoguePlayAbort = false;
+      const mySession = dialogueSessionId;
       if (!engVoicesList.length) refreshEnglishVoices();
 
       const femaleRe = /Aria|Jenny|Emma|Ava|Michelle|Ana|Sara|Sonia|Libby|Natasha|Clara|Samantha|Victoria|Zira|Female|tpf|iob|gba|sfg/i;
@@ -3463,7 +3463,8 @@
 
       let idx = 0;
       function nextLine() {
-        if (dialoguePlayAbort || idx >= lines.length) {
+        if (mySession !== dialogueSessionId) return;
+        if (idx >= lines.length) {
           if (onDone) onDone();
           return;
         }
@@ -3474,20 +3475,23 @@
         if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
         else u.lang = 'en-US';
         u.rate = rate;
-        // 모바일처럼 영어 음성이 1개뿐일 때는 피치(음높이)로 여성(높게)·남성(낮게)을 뚜렷하게 구분!
         if (sameVoiceFallback) {
-          u.pitch = (line.speaker === 'B') ? 0.72 : 1.15;
+          u.pitch = (line.speaker === 'B') ? 0.75 : 1.12;
         } else {
           u.pitch = 1.0;
         }
         u.onend = () => {
+          if (mySession !== dialogueSessionId) return;
           idx++;
-          setTimeout(nextLine, 260);
+          setTimeout(nextLine, 280);
         };
-        u.onerror = () => { if (onDone) onDone(); };
+        u.onerror = () => {
+          if (mySession === dialogueSessionId && onDone) onDone();
+        };
         window.speechSynthesis.speak(u);
       }
-      nextLine();
+      // cancel() 직후 같은 틱에서 speak() 호출 시 무음되는 모바일 브라우저 버그 방지
+      setTimeout(nextLine, 70);
     } catch {
       showToast('대화 음성 재생에 실패했습니다.');
     }
@@ -3564,7 +3568,7 @@
     ];
     const listenQs = [
       {
-        question: '이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?',
+        question: '이 대화에서 여행자(손님)가 원하거나 요청한 내용은 무엇인가?',
         choices: [raw.listen.ko, '내일 항공편을 전면 취소하고 환불받길 원한다.', '이곳의 운영 시간을 밤 12시까지 연장해 달라고 요구한다.', '남성에게 현금 500달러를 빌려달라고 부탁한다.'],
         answer: 0,
         explain: `여성은 대화 초반에 "${raw.listen.sentence}"(${raw.listen.ko})라고 요청했습니다.`
@@ -3576,7 +3580,7 @@
         explain: `전체 6턴 대화는 "${raw.situation}" 상황에서 여성이 필요한 사항을 요청하고 남성이 응대하는 내용입니다.`
       },
       {
-        question: '대화에서 남성이 여성에게 보인 태도나 안내 내용으로 옳은 것은?',
+        question: '이 대화에서 직원(상대방)이 안내하거나 응대한 내용으로 옳은 것은?',
         choices: ['여성의 요청을 바로 처리해 주겠다고 안내하고 추가 도움이 필요한지 물었다.', '여성의 요청을 거절하며 다른 곳으로 가라고 말했다.', '추가 요금을 현금으로만 내야 한다고 경고했다.', '영업이 끝났으니 내일 다시 방문하라고 안내했다.'],
         answer: 0,
         explain: '남성은 바로 처리해 주겠다고 응대한 뒤, 마지막에 더 필요한 것이 있으면 말해 달라고 친절히 안내했습니다.'
@@ -3717,7 +3721,7 @@
             <div class="space-y-1.5 pt-2 border-t border-slate-800 text-left">
               ${lines.map((ln, li) => `
                 <div class="p-2 rounded-lg text-xs ${engActiveLine === li ? 'bg-violet-900/70 border border-violet-400' : 'bg-slate-800/70'}">
-                  <span class="font-black ${ln.speaker === 'A' ? 'text-pink-300' : 'text-sky-300'} mr-1.5">${ln.speaker === 'A' ? '👩 여성' : '👨 남성'}${ln.role && ln.role !== '여성' && ln.role !== '남성' ? ' (' + ln.role + ')' : ''}</span>
+                  <span class="font-black ${ln.speaker === 'A' ? 'text-pink-300' : 'text-sky-300'} mr-1.5">${ln.speaker === 'A' ? '🧳 여행자' : '🛎️ ' + (ln.role && ln.role !== '남성' ? ln.role : '직원/상대방')}</span>
                   <span class="font-semibold text-white">${ln.en}</span>
                   <div class="text-[11px] text-slate-400 mt-0.5">${ln.ko}</div>
                 </div>
@@ -3725,7 +3729,7 @@
             </div>
           ` : `
             <div id="eng-live-speaker" class="text-center text-xs text-slate-300 py-1.5 font-bold">
-              👩 여성과 👨 남성이 3회 이상(6턴) 주고받는 실전 대화를 듣고 아래 3문항을 풀어보세요!
+              🧳 여행자와 🛎️ 직원(현지인)이 3회 주고받는 6턴 실전 대화를 듣고 아래 문제를 풀어보세요!
             </div>
           `}
         </div>
@@ -3765,8 +3769,8 @@
         if (el && ln) {
           const isW = ln.speaker === 'A';
           el.innerHTML = isW
-            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400 text-pink-200">🔊 👩 여성(${ln.role || '여행자'}) 말하는 중... (${li + 1}/${lines.length})</span>`
-            : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400 text-sky-200">🔊 👨 남성(${ln.role || '직원'}) 말하는 중... (${li + 1}/${lines.length})</span>`;
+            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400 text-pink-200">🔊 🧳 여행자 말하는 중... (${li + 1}/${lines.length})</span>`
+            : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400 text-sky-200">🔊 🛎️ ${ln.role && ln.role !== '남성' ? ln.role : '직원/상대방'} 말하는 중... (${li + 1}/${lines.length})</span>`;
         }
       };
       const onSpeakDone = () => {
