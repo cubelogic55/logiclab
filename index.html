@@ -709,6 +709,9 @@
           <div id="news-choices" class="space-y-2">
             <!-- 5 choice buttons rendered dynamically -->
           </div>
+          <button id="news-btn-submit" disabled class="tactile-btn w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:border-slate-300 text-white font-extrabold text-sm border-b-4 border-sky-800 transition">
+            ✅ 정답 제출
+          </button>
 
           <!-- Explanation Box (appears after answering) -->
           <div id="news-explain-box" class="hidden rounded-xl p-3.5 text-xs leading-relaxed space-y-2 animate-pop">
@@ -2638,6 +2641,7 @@
   };
 
   let newsCurrentIdx = 0;
+  let newsPendingChoice = null;
   let newsLargeFont = storage.get('news_large_font', false);
   let newsTimerInterval = null;
   let newsReviewMode = false;
@@ -2669,18 +2673,33 @@
     storage.set(getNewsStateKey(st.date), st);
   }
 
-  let externalNewsData = null; // Loaded from ./daily_news.json when hosted on GitHub Pages
+  let externalNewsData = {}; // Merged from ./news_YYYY-MM.json and ./daily_news.json
+  const loadedNewsMonths = new Set();
 
-  async function loadExternalDailyNews() {
-    try {
-      const res = await fetch(`./daily_news.json?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && typeof data === 'object' && data.days) {
-        externalNewsData = data.days;
-        if (currentView === 'news') renderNews();
-      }
-    } catch {}
+  async function loadExternalDailyNews(dateStr = activeDateStr) {
+    const ym = String(dateStr || '').slice(0, 7); // e.g. '2026-12'
+    const targets = [];
+    if (/^\d{4}-\d{2}$/.test(ym) && !loadedNewsMonths.has(ym)) {
+      loadedNewsMonths.add(ym);
+      targets.push(`./news_${ym}.json`);
+    }
+    if (!loadedNewsMonths.has('legacy')) {
+      loadedNewsMonths.add('legacy');
+      targets.push('./daily_news.json');
+    }
+    let updated = false;
+    for (const file of targets) {
+      try {
+        const res = await fetch(`${file}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data && typeof data === 'object' && data.days) {
+          externalNewsData = { ...externalNewsData, ...data.days };
+          updated = true;
+        }
+      } catch {}
+    }
+    if (updated && currentView === 'news') renderNews();
   }
 
   function getDailyNewsSet(dateStr) {
@@ -2719,10 +2738,24 @@
     }, 1000);
   }
 
-  function handleNewsChoice(choiceIdx) {
+  function handleNewsSelect(choiceIdx) {
     const st = loadNewsState(activeDateStr, true);
-    if (st.answers[newsCurrentIdx] !== null) return; // already answered
+    if (st.answers[newsCurrentIdx] !== null) return;
+    sfx.tap();
+    newsPendingChoice = (newsPendingChoice === choiceIdx) ? null : choiceIdx;
+    renderNews();
+  }
 
+  function handleNewsSubmit() {
+    const st = loadNewsState(activeDateStr, true);
+    if (st.answers[newsCurrentIdx] !== null) return;
+    if (newsPendingChoice === null) {
+      showToast('먼저 1~5번 중 정답을 선택해 주세요.');
+      return;
+    }
+
+    const choiceIdx = newsPendingChoice;
+    newsPendingChoice = null;
     const set = getDailyNewsSet(activeDateStr);
     const q = set[newsCurrentIdx];
     st.answers[newsCurrentIdx] = choiceIdx;
@@ -2773,6 +2806,7 @@
     stepper.querySelectorAll('[data-news-step]').forEach(btn => {
       btn.addEventListener('click', () => {
         newsCurrentIdx = Number(btn.dataset.newsStep);
+        newsPendingChoice = null;
         if (st.cleared) newsReviewMode = true;
         sfx.tap();
         renderNews();
@@ -2841,6 +2875,8 @@
         if (idx === q.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
         else if (idx === chosen) cls = 'bg-rose-50 border-rose-400 text-rose-900';
         else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+      } else if (newsPendingChoice === idx) {
+        cls = 'bg-sky-50 border-sky-500 text-sky-950 font-bold ring-2 ring-sky-200';
       }
       const txtSize = newsLargeFont ? 'text-sm sm:text-base' : 'text-xs sm:text-sm';
       return `<button data-news-choice="${idx}" ${chosen !== null ? 'disabled' : ''} class="tactile-btn w-full text-left px-3.5 py-3 rounded-xl border-2 transition flex items-start gap-2.5 ${cls} ${txtSize}">
@@ -2849,8 +2885,17 @@
       </button>`;
     }).join('');
     choicesEl.querySelectorAll('[data-news-choice]').forEach(btn => {
-      btn.addEventListener('click', () => handleNewsChoice(Number(btn.dataset.newsChoice)));
+      btn.addEventListener('click', () => handleNewsSelect(Number(btn.dataset.newsChoice)));
     });
+
+    const submitBtn = document.getElementById('news-btn-submit');
+    if (chosen !== null) {
+      submitBtn.classList.add('hidden');
+    } else {
+      submitBtn.classList.remove('hidden');
+      submitBtn.disabled = (newsPendingChoice === null);
+      submitBtn.textContent = newsPendingChoice !== null ? `✅ ${numLabels[newsPendingChoice]}번 정답 제출` : '정답을 선택한 뒤 제출하세요';
+    }
 
     const expBox = document.getElementById('news-explain-box');
     if (chosen !== null) {
@@ -3022,7 +3067,8 @@
     document.getElementById('modal-archive').classList.add('hidden');
     if (currentView === 'blackbox') renderBlackBox();
     if (currentView === 'grid') renderGrid();
-    if (currentView === 'news') { newsCurrentIdx = 0; newsReviewMode = false; renderNews(); }
+    loadExternalDailyNews(newDateStr);
+    if (currentView === 'news') { newsCurrentIdx = 0; newsPendingChoice = null; newsReviewMode = false; renderNews(); }
     if (currentView === 'ranking') renderRanking();
     showToast(`날짜 시드 ${newDateStr} (#${padNum(getPuzzleNumber(newDateStr))})로 이동했습니다.`);
   }
@@ -3518,8 +3564,10 @@
     sfx.tap();
     renderNews();
   });
+  document.getElementById('news-btn-submit').addEventListener('click', handleNewsSubmit);
   document.getElementById('news-btn-next').addEventListener('click', () => {
     sfx.tap();
+    newsPendingChoice = null;
     const st = loadNewsState(activeDateStr, true);
     if (st.cleared) {
       if (newsCurrentIdx < 4) newsCurrentIdx++;
