@@ -3449,8 +3449,8 @@
       dialoguePlayAbort = false;
       if (!engVoicesList.length) refreshEnglishVoices();
 
-      const femaleRe = /Aria|Jenny|Emma|Ava|Michelle|Ana|Sara|Sonia|Libby|Natasha|Clara|Samantha|Victoria|Zira|Female/i;
-      const maleRe = /Guy|Andrew|Steffan|Brian|Christopher|Eric|Roger|Ryan|William|Liam|Daniel|David|Mark|Male/i;
+      const femaleRe = /Aria|Jenny|Emma|Ava|Michelle|Ana|Sara|Sonia|Libby|Natasha|Clara|Samantha|Victoria|Zira|Female|tpf|iob|gba|sfg/i;
+      const maleRe = /Guy|Andrew|Steffan|Brian|Christopher|Eric|Roger|Ryan|William|Liam|Daniel|Alex|Aaron|Arthur|Fred|Oliver|Tom|Rishi|David|Mark|Male|iom|iol|tpd|gbb|gbd/i;
       const voiceA = engVoicesList.find(v => /Natural|Neural/i.test(v.name) && femaleRe.test(v.name))
         || engVoicesList.find(v => femaleRe.test(v.name))
         || engVoicesList.find(v => v.name === selectedVoiceName)
@@ -3459,6 +3459,7 @@
         || engVoicesList.find(v => maleRe.test(v.name))
         || engVoicesList.find(v => voiceA && v.name !== voiceA.name)
         || voiceA;
+      const sameVoiceFallback = (!voiceA || !voiceB || voiceA.name === voiceB.name);
 
       let idx = 0;
       function nextLine() {
@@ -3473,7 +3474,12 @@
         if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
         else u.lang = 'en-US';
         u.rate = rate;
-        u.pitch = 1.0;
+        // 모바일처럼 영어 음성이 1개뿐일 때는 피치(음높이)로 여성(높게)·남성(낮게)을 뚜렷하게 구분!
+        if (sameVoiceFallback) {
+          u.pitch = (line.speaker === 'B') ? 0.72 : 1.15;
+        } else {
+          u.pitch = 1.0;
+        }
         u.onend = () => {
           idx++;
           setTimeout(nextLine, 260);
@@ -3718,7 +3724,7 @@
               `).join('')}
             </div>
           ` : `
-            <div class="text-center text-xs text-slate-400 py-1">
+            <div id="eng-live-speaker" class="text-center text-xs text-slate-300 py-1.5 font-bold">
               👩 여성과 👨 남성이 3회 이상(6턴) 주고받는 실전 대화를 듣고 아래 3문항을 풀어보세요!
             </div>
           `}
@@ -3753,9 +3759,23 @@
         `}
       `;
 
-      document.getElementById('eng-dlg-normal').addEventListener('click', () => speakDialogueLines(lines, 1.0));
-      document.getElementById('eng-dlg-slow').addEventListener('click', () => speakDialogueLines(lines, 0.76));
-      document.getElementById('eng-dlg-stop').addEventListener('click', stopEnglishSpeech);
+      const onLineSpeak = (li) => {
+        const ln = lines[li];
+        const el = document.getElementById('eng-live-speaker');
+        if (el && ln) {
+          const isW = ln.speaker === 'A';
+          el.innerHTML = isW
+            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400 text-pink-200">🔊 👩 여성(${ln.role || '여행자'}) 말하는 중... (${li + 1}/${lines.length})</span>`
+            : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400 text-sky-200">🔊 👨 남성(${ln.role || '직원'}) 말하는 중... (${li + 1}/${lines.length})</span>`;
+        }
+      };
+      const onSpeakDone = () => {
+        const el = document.getElementById('eng-live-speaker');
+        if (el) el.textContent = '✅ 대화 재생 완료! 다시 듣거나 아래 3문항을 풀어보세요.';
+      };
+      document.getElementById('eng-dlg-normal').addEventListener('click', () => speakDialogueLines(lines, 1.0, onLineSpeak, onSpeakDone));
+      document.getElementById('eng-dlg-slow').addEventListener('click', () => speakDialogueLines(lines, 0.76, onLineSpeak, onSpeakDone));
+      document.getElementById('eng-dlg-stop').addEventListener('click', () => { stopEnglishSpeech(); onSpeakDone(); });
       document.getElementById('eng-dlg-script').addEventListener('click', () => {
         sfx.tap(); engShowScript = !engShowScript; renderEnglish();
       });
