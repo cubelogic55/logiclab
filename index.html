@@ -3449,8 +3449,14 @@
       dialoguePlayAbort = false;
       if (!engVoicesList.length) refreshEnglishVoices();
 
-      const voiceA = engVoicesList.find(v => v.name === selectedVoiceName) || engVoicesList[0] || null;
-      const voiceB = engVoicesList.find(v => voiceA && v.name !== voiceA.name && (/Guy|Andrew|Steffan|Brian|Christopher|Male/i.test(v.name) || /Natural|Neural|Google/i.test(v.name)))
+      const femaleRe = /Aria|Jenny|Emma|Ava|Michelle|Ana|Sara|Sonia|Libby|Natasha|Clara|Samantha|Victoria|Zira|Female/i;
+      const maleRe = /Guy|Andrew|Steffan|Brian|Christopher|Eric|Roger|Ryan|William|Liam|Daniel|David|Mark|Male/i;
+      const voiceA = engVoicesList.find(v => /Natural|Neural/i.test(v.name) && femaleRe.test(v.name))
+        || engVoicesList.find(v => femaleRe.test(v.name))
+        || engVoicesList.find(v => v.name === selectedVoiceName)
+        || engVoicesList[0] || null;
+      const voiceB = engVoicesList.find(v => /Natural|Neural/i.test(v.name) && maleRe.test(v.name))
+        || engVoicesList.find(v => maleRe.test(v.name))
         || engVoicesList.find(v => voiceA && v.name !== voiceA.name)
         || voiceA;
 
@@ -3543,29 +3549,31 @@
     }
     // Auto-upgrade built-in 8-scenario fallback into rich 4-turn dialogue + 3/3/3 format
     const lines = [
-      { speaker: 'A', role: '여행자', en: raw.listen.sentence, ko: raw.listen.ko },
-      { speaker: 'B', role: '직원/현지인', en: 'Of course! Let me check that for you right away.', ko: '물론이죠! 바로 확인해 드리겠습니다.' },
-      { speaker: 'A', role: '여행자', en: raw.order.tokens.join(' '), ko: raw.order.ko },
-      { speaker: 'B', role: '직원/현지인', en: 'Sure thing. Anything else I can help you with today?', ko: '네, 알겠습니다. 오늘 더 도와드릴 일이 있을까요?' }
+      { speaker: 'A', role: '여성', en: raw.listen.sentence, ko: raw.listen.ko },
+      { speaker: 'B', role: '남성', en: 'Of course! Let me check that for you right away.', ko: '물론이죠! 바로 확인해 드리겠습니다.' },
+      { speaker: 'A', role: '여성', en: raw.order.tokens.join(' '), ko: raw.order.ko },
+      { speaker: 'B', role: '남성', en: 'Sure thing. I can take care of that for you in just a moment.', ko: '네, 알겠습니다. 잠시만 기다려 주시면 바로 처리해 드리겠습니다.' },
+      { speaker: 'A', role: '여성', en: 'Thank you so much. I really appreciate your help!', ko: '정말 감사합니다. 도와주셔서 큰 도움이 되었어요!' },
+      { speaker: 'B', role: '남성', en: 'My pleasure! Please let me know if you need anything else today.', ko: '천만에요! 오늘 더 필요하신 게 있으면 언제든 말씀해 주세요.' }
     ];
     const listenQs = [
       {
-        question: `대화에서 A가 말한 핵심 빈칸 표현은? ("${raw.listen.display}")`,
-        choices: raw.listen.choices,
-        answer: Math.max(0, raw.listen.choices.indexOf(raw.listen.blankWord)),
-        explain: raw.listen.explain
+        question: '이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?',
+        choices: [raw.listen.ko, '내일 항공편을 전면 취소하고 환불받길 원한다.', '이곳의 운영 시간을 밤 12시까지 연장해 달라고 요구한다.', '남성에게 현금 500달러를 빌려달라고 부탁한다.'],
+        answer: 0,
+        explain: `여성은 대화 초반에 "${raw.listen.sentence}"(${raw.listen.ko})라고 요청했습니다.`
       },
       {
-        question: '이 대화가 이루어지고 있는 가장 적절한 상황은?',
-        choices: [raw.situation, '병원 응급실 수술 상담', '부동산 아파트 계약', '자동차 정비소 수리'],
+        question: '이 대화의 중점 내용(주제)으로 가장 올바른 것은?',
+        choices: [`"${raw.situation}" 상황에서 여성이 요청하고 남성이 친절히 응대하는 대화`, '두 사람이 부동산 매매 계약을 놓고 다투는 장면', '남성이 여성에게 병원 수술 일정을 통보하는 대화', '자동차 정비소에서 엔진 수리비를 흥정하는 상황'],
         answer: 0,
-        explain: `전체 대화 맥락은 "${raw.situation}" 상황입니다.`
+        explain: `전체 6턴 대화는 "${raw.situation}" 상황에서 여성이 필요한 사항을 요청하고 남성이 응대하는 내용입니다.`
       },
       {
-        question: '대화의 마지막에 B가 A에게 건넨 말의 의도는?',
-        choices: ['추가로 필요한 도움이 있는지 정중히 묻고 있다.', '자리를 비켜 달라고 요청하고 있다.', '요금을 두 배로 내야 한다고 안내하고 있다.', '지금 당장 영업을 종료한다고 말하고 있다.'],
+        question: '대화에서 남성이 여성에게 보인 태도나 안내 내용으로 옳은 것은?',
+        choices: ['여성의 요청을 바로 처리해 주겠다고 안내하고 추가 도움이 필요한지 물었다.', '여성의 요청을 거절하며 다른 곳으로 가라고 말했다.', '추가 요금을 현금으로만 내야 한다고 경고했다.', '영업이 끝났으니 내일 다시 방문하라고 안내했다.'],
         answer: 0,
-        explain: '"Anything else I can help you with?"는 추가로 도울 일이 있는지 묻는 대표 표현입니다.'
+        explain: '남성은 바로 처리해 주겠다고 응대한 뒤, 마지막에 더 필요한 것이 있으면 말해 달라고 친절히 안내했습니다.'
       }
     ];
     const orders = [
@@ -3703,7 +3711,7 @@
             <div class="space-y-1.5 pt-2 border-t border-slate-800 text-left">
               ${lines.map((ln, li) => `
                 <div class="p-2 rounded-lg text-xs ${engActiveLine === li ? 'bg-violet-900/70 border border-violet-400' : 'bg-slate-800/70'}">
-                  <span class="font-black ${ln.speaker === 'A' ? 'text-sky-300' : 'text-amber-300'} mr-1.5">[${ln.speaker} · ${ln.role}]</span>
+                  <span class="font-black ${ln.speaker === 'A' ? 'text-pink-300' : 'text-sky-300'} mr-1.5">${ln.speaker === 'A' ? '👩 여성' : '👨 남성'}${ln.role && ln.role !== '여성' && ln.role !== '남성' ? ' (' + ln.role + ')' : ''}</span>
                   <span class="font-semibold text-white">${ln.en}</span>
                   <div class="text-[11px] text-slate-400 mt-0.5">${ln.ko}</div>
                 </div>
@@ -3711,7 +3719,7 @@
             </div>
           ` : `
             <div class="text-center text-xs text-slate-400 py-1">
-              두 사람(A ↔ B)의 4턴 대화를 끝까지 듣고 아래 3문항을 풀어보세요!
+              👩 여성과 👨 남성이 3회 이상(6턴) 주고받는 실전 대화를 듣고 아래 3문항을 풀어보세요!
             </div>
           `}
         </div>
