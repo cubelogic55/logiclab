@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T15:26:00+09:00",
+  "updatedAt": "2026-12-08T15:37:00+09:00",
   "month": "2026-12",
   "theme": "✈️ 해외여행 마스터",
   "days": {
@@ -30,41 +30,53 @@
             "role": "직원",
             "en": "Got it. Here is your boarding pass. Boarding starts at gate twelve in forty minutes.",
             "ko": "알겠습니다. 여기 탑승권입니다. 탑승은 40분 뒤 12번 게이트에서 시작합니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "That sounds great. Is my flight on time today?",
+            "ko": "좋네요. 오늘 제 비행기는 정시에 출발하나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "Yes, right on schedule. Have a safe and pleasant flight!",
+            "ko": "네, 정시 출발 예정입니다. 안전하고 즐거운 비행 되세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"I would like to check in for my [ _____ ] to Tokyo.\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "flight",
-              "hotel",
-              "train",
-              "museum"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다.",
+              "도쿄행 항공편 체크인하고 싶습니다."
             ],
-            "answer": 0,
-            "explain": "항공편을 말할 때 'my flight to + 목적지' 표현을 사용합니다."
+            "answer": 3,
+            "explain": "여성은 첫 대사에서 \"I would like to check in for my flight to Tokyo.\"(도쿄행 항공편 체크인하고 싶습니다.)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "공항 체크인 & 수하물 위탁 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "'공항 체크인 & 수하물 위탁' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"공항 체크인 & 수하물 위탁\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 2,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '공항 체크인 & 수하물 위탁' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "알겠습니다. 여기 탑승권입니다. 탑승은 40분 뒤 12번 게이트에서 시작합니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Got it. Here is your boarding pass. Boarding starts at gate twelve in forty minutes.\")의 의미는 \"알겠습니다. 여기 탑승권입니다. 탑승은 40분 뒤 12번 게이트에서 시작합니다.\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"Got it. Here is your boarding pass. Boarding starts at gate twelve in forty minutes.\"(알겠습니다. 여기 탑승권입니다. 탑승은 40분 뒤 12번 게이트에서 시작합니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -125,23 +137,23 @@
         {
           "prompt": "체크인 카운터 직원이 'How many bags are you checking?'(부칠 짐이 몇 개인가요?)라고 물었습니다. 캐리어 1개를 부칠 때 알맞은 답은?",
           "choices": [
-            "Just one suitcase, please.",
             "I have two passports.",
             "My flight is very tall.",
+            "Just one suitcase, please.",
             "No, I am sitting downtown."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "위탁 수하물이 1개일 때는 'Just one suitcase, please.'라고 간단히 답합니다."
         },
         {
           "prompt": "상대방(직원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
-            "Give me five blankets yesterday."
+            "Give me five blankets yesterday.",
+            "No, that is all. Thank you so much!"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
@@ -207,41 +219,53 @@
             "role": "보안요원",
             "en": "Thank you. You can keep your light jacket on, just step through the scanner now.",
             "ko": "감사합니다. 얇은 재킷은 입으셔도 되고 이제 검색대를 통과하시면 됩니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you. Where should I pick up my tray after the scanner?",
+            "ko": "감사합니다. 검색대 통과 후 바구니는 어디서 찾나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "보안요원",
+            "en": "Right at the end of the conveyor belt on your right. Have a nice trip!",
+            "ko": "오른쪽 컨베이어 벨트 끝에서 바로 찾으시면 됩니다. 즐거운 여행 되세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Should I take my [ _____ ] out of my bag?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "laptop",
-              "blanket",
-              "ticket",
-              "jacket"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다.",
+              "가방에서 노트북을 꺼내야 하나요?"
             ],
-            "answer": 0,
-            "explain": "보안 검색대에서 꺼내야 할 물건을 물을 때 'Should I take ~ out?'을 씁니다."
+            "answer": 3,
+            "explain": "여성은 첫 대사에서 \"Should I take my laptop out of my bag?\"(가방에서 노트북을 꺼내야 하나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "보안 검색대 통과하기 — 보안요원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "'보안 검색대 통과하기' 상황에서 여성이 필요한 사항을 묻고 남성(보안요원)이 상세히 안내·응대하는 대화",
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
             "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"보안 검색대 통과하기\" 상황에서 보안요원과 나누는 실전 대화입니다."
+            "explain": "여성과 남성(보안요원)이 3차례 대화를 주고받으며 '보안 검색대 통과하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "감사합니다. 얇은 재킷은 입으셔도 되고 이제 검색대를 통과하시면 됩니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "감사합니다. 얇은 재킷은 입으셔도 되고 이제 검색대를 통과하시면 됩니다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Thank you. You can keep your light jacket on, just step through the scanner now.\")의 의미는 \"감사합니다. 얇은 재킷은 입으셔도 되고 이제 검색대를 통과하시면 됩니다.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"Thank you. You can keep your light jacket on, just step through the scanner now.\"(감사합니다. 얇은 재킷은 입으셔도 되고 이제 검색대를 통과하시면 됩니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -297,34 +321,34 @@
         {
           "prompt": "보안 검색 직원이 'Please empty your pockets and put items in the tray.'라고 안내했습니다. 어떻게 행동해야 할까요?",
           "choices": [
-            "주머니 속 물건을 모두 꺼내 바구니(트레이)에 담는다.",
             "신발을 신고 바로 비행기에 탑승한다.",
+            "주머니 속 물건을 모두 꺼내 바구니(트레이)에 담는다.",
             "여권을 쓰레기통에 버린다.",
             "면세점으로 먼저 이동한다."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "empty your pockets(주머니를 비우다), tray(검색대 바구니)를 이해하는 것이 핵심입니다."
         },
         {
           "prompt": "상대방(보안요원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
+            "No, that is all. Thank you so much!",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "보안 검색대 통과하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -379,41 +403,53 @@
             "role": "승무원",
             "en": "Certainly, one beef meal coming right up. Let me know if you need anything else during the flight.",
             "ko": "알겠습니다, 소고기 식사 바로 준비해 드리겠습니다. 비행 중 더 필요하시면 말씀해 주세요."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you so much. Also, how much longer until we land?",
+            "ko": "정말 감사합니다. 그리고 착륙까지 얼마나 더 남았나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "승무원",
+            "en": "We will begin our descent in about two hours. Please relax and enjoy the flight.",
+            "ko": "약 2시간 뒤 하강을 시작할 예정입니다. 편히 쉬며 비행 즐기세요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Could I have a [ _____ ] and some water, please?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "blanket",
-              "passport",
-              "receipt",
-              "subway"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다.",
+              "담요랑 물 좀 주실 수 있을까요?"
             ],
-            "answer": 0,
-            "explain": "'Could I have ~, please?'는 기내·식당 어디서나 통하는 정중한 요청 표현입니다."
+            "answer": 3,
+            "explain": "여성은 첫 대사에서 \"Could I have a blanket and some water, please?\"(담요랑 물 좀 주실 수 있을까요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "기내 요청하기 (담요·물·식사) — 승무원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "'기내 요청하기 (담요·물·식사)' 상황에서 여성이 필요한 사항을 묻고 남성(승무원)이 상세히 안내·응대하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"기내 요청하기 (담요·물·식사)\" 상황에서 승무원과 나누는 실전 대화입니다."
+            "answer": 2,
+            "explain": "여성과 남성(승무원)이 3차례 대화를 주고받으며 '기내 요청하기 (담요·물·식사)' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "알겠습니다, 소고기 식사 바로 준비해 드리겠습니다. 비행 중 더 필요하시면 말씀해 주세요.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Certainly, one beef meal coming right up. Let me know if you need anything else during the flight.\")의 의미는 \"알겠습니다, 소고기 식사 바로 준비해 드리겠습니다. 비행 중 더 필요하시면 말씀해 주세요.\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"Certainly, one beef meal coming right up. Let me know if you need anything else during the flight.\"(알겠습니다, 소고기 식사 바로 준비해 드리겠습니다. 비행 중 더 필요하시면 말씀해 주세요.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -466,23 +502,23 @@
         {
           "prompt": "승무원이 식사 메뉴로 'Chicken or beef?'라고 물었습니다. 소고기로 정중히 선택할 때 가장 알맞은 말은?",
           "choices": [
-            "I will have the beef, please.",
             "Give me cow meat right now.",
             "Beef is my favorite animal.",
+            "I will have the beef, please.",
             "I am eating beef yesterday."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "주문할 때는 'I will have ~, please.'가 가장 자연스럽고 공손합니다."
         },
         {
           "prompt": "상대방(승무원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
-            "Give me five blankets yesterday."
+            "Give me five blankets yesterday.",
+            "No, that is all. Thank you so much!"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
@@ -548,41 +584,53 @@
             "role": "심사관",
             "en": "Everything looks good. Enjoy your stay and have a wonderful trip!",
             "ko": "모두 확인되었습니다. 즐거운 체류와 멋진 여행 되세요!"
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you! Where do I go to pick up my checked luggage?",
+            "ko": "감사합니다! 위탁 수하물은 어디로 가서 찾으면 되나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "심사관",
+            "en": "Just follow the baggage claim signs straight ahead after this counter.",
+            "ko": "이 카운터 지나서 앞쪽 수하물 찾는 곳 표지판을 따라가시면 됩니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"I am here for [ _____ ] for five days.\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "sightseeing",
-              "driving",
-              "cooking",
-              "working"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "5일간 관광하러 왔습니다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "입국 심사에서 관광 목적은 'sightseeing' 또는 'vacation'으로 답합니다."
+            "answer": 2,
+            "explain": "여성은 첫 대사에서 \"I am here for sightseeing for five days.\"(5일간 관광하러 왔습니다.)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "입국 심사 통과하기 — 심사관",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "'입국 심사 통과하기' 상황에서 여성이 필요한 사항을 묻고 남성(심사관)이 상세히 안내·응대하는 대화",
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
             "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"입국 심사 통과하기\" 상황에서 심사관과 나누는 실전 대화입니다."
+            "explain": "여성과 남성(심사관)이 3차례 대화를 주고받으며 '입국 심사 통과하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "모두 확인되었습니다. 즐거운 체류와 멋진 여행 되세요!",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Everything looks good. Enjoy your stay and have a wonderful trip!\")의 의미는 \"모두 확인되었습니다. 즐거운 체류와 멋진 여행 되세요!\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"Everything looks good. Enjoy your stay and have a wonderful trip!\"(모두 확인되었습니다. 즐거운 체류와 멋진 여행 되세요!)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -648,23 +696,23 @@
         {
           "prompt": "상대방(심사관)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
+            "No, that is all. Thank you so much!",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "입국 심사 통과하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -719,41 +767,53 @@
             "role": "직원",
             "en": "We found it on the next flight. We will deliver it directly to your hotel tonight before nine.",
             "ko": "다음 항공편에 실려 있는 것을 확인했습니다. 오늘 밤 9시 전까지 호텔로 바로 배송해 드리겠습니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "That is a huge relief. Could you text me when the driver leaves?",
+            "ko": "정말 다행이네요. 기사님이 출발할 때 문자 주실 수 있나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "Of course, we will send a tracking link to your phone right away.",
+            "ko": "물론이죠, 휴대폰으로 실시간 배송 추적 링크를 바로 보내드리겠습니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"My [ _____ ] did not come out on the belt.\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "suitcase",
-              "umbrella",
-              "sandwich",
-              "calendar"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "제 캐리어가 컨베이어 벨트에서 나오지 않았어요.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "짐이 안 나왔을 때 'My suitcase/bag didn't come out.'이라고 말합니다."
+            "answer": 1,
+            "explain": "여성은 첫 대사에서 \"My suitcase did not come out on the belt.\"(제 캐리어가 컨베이어 벨트에서 나오지 않았어요.)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "수하물 분실 신고하기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "'수하물 분실 신고하기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화",
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
             "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"수하물 분실 신고하기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '수하물 분실 신고하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
               "다음 항공편에 실려 있는 것을 확인했습니다. 오늘 밤 9시 전까지 호텔로 바로 배송해 드리겠습니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"We found it on the next flight. We will deliver it directly to your hotel tonight before nine.\")의 의미는 \"다음 항공편에 실려 있는 것을 확인했습니다. 오늘 밤 9시 전까지 호텔로 바로 배송해 드리겠습니다.\"입니다."
+            "answer": 2,
+            "explain": "남성은 대화 중 \"We found it on the next flight. We will deliver it directly to your hotel tonight before nine.\"(다음 항공편에 실려 있는 것을 확인했습니다. 오늘 밤 9시 전까지 호텔로 바로 배송해 드리겠습니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -809,12 +869,12 @@
         {
           "prompt": "수하물 분실 데스크 직원이 짐의 특징을 묻습니다. '검은색 하드 케이스 캐리어'를 설명하는 가장 자연스러운 말은?",
           "choices": [
-            "It is a large black hard-shell suitcase.",
             "It is a delicious black coffee.",
             "My hotel has two beds.",
-            "I want to buy a new airplane."
+            "I want to buy a new airplane.",
+            "It is a large black hard-shell suitcase."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "크기(large) + 색상(black) + 재질(hard-shell) 순으로 설명하면 정확합니다."
         },
         {
@@ -831,12 +891,12 @@
         {
           "prompt": "수하물 분실 신고하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -891,41 +951,53 @@
             "role": "안내원",
             "en": "Tickets are available at the blue kiosks right next to the entrance, and credit cards are accepted.",
             "ko": "티켓은 입구 바로 옆 파란색 무인기에서 구매할 수 있고 신용카드 결제도 가능합니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Perfect! How often does the express train depart?",
+            "ko": "완벽해요! 급행 열차는 몇 분마다 출발하나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "안내원",
+            "en": "Every twenty minutes until midnight, so you will not have to wait long.",
+            "ko": "자정까지 20분마다 출발하니 오래 기다리지 않으셔도 됩니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Where can I catch the airport [ _____ ] train?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "express",
-              "silent",
-              "empty",
-              "wooden"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "공항 급행 열차는 어디에서 탈 수 있나요?",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "대중교통을 '타다'라고 할 때 'catch the train/bus'가 매우 자연스럽습니다."
+            "answer": 1,
+            "explain": "여성은 첫 대사에서 \"Where can I catch the airport express train?\"(공항 급행 열차는 어디에서 탈 수 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "공항에서 시내 교통편 찾기 — 안내원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'공항에서 시내 교통편 찾기' 상황에서 여성이 필요한 사항을 묻고 남성(안내원)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"공항에서 시내 교통편 찾기\" 상황에서 안내원과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(안내원)이 3차례 대화를 주고받으며 '공항에서 시내 교통편 찾기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
               "티켓은 입구 바로 옆 파란색 무인기에서 구매할 수 있고 신용카드 결제도 가능합니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
             "answer": 0,
-            "explain": "B의 마지막 대사(\"Tickets are available at the blue kiosks right next to the entrance, and credit cards are accepted.\")의 의미는 \"티켓은 입구 바로 옆 파란색 무인기에서 구매할 수 있고 신용카드 결제도 가능합니다.\"입니다."
+            "explain": "남성은 대화 중 \"Tickets are available at the blue kiosks right next to the entrance, and credit cards are accepted.\"(티켓은 입구 바로 옆 파란색 무인기에서 구매할 수 있고 신용카드 결제도 가능합니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -989,23 +1061,23 @@
         {
           "prompt": "상대방(안내원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
-            "Give me five blankets yesterday."
+            "Give me five blankets yesterday.",
+            "No, that is all. Thank you so much!"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "공항에서 시내 교통편 찾기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -1060,41 +1132,53 @@
             "role": "프런트",
             "en": "Here are your two key cards. The elevator is right around the corner to your left.",
             "ko": "여기 카드키 두 장입니다. 엘리베이터는 왼쪽 모퉁이를 돌면 바로 있습니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Wonderful, thank you! What is the Wi-Fi password for the room?",
+            "ko": "훌륭해요, 감사합니다! 객실 와이파이 비밀번호는 무엇인가요?"
+          },
+          {
+            "speaker": "B",
+            "role": "프런트",
+            "en": "It is printed right inside your key card folder. Enjoy your stay!",
+            "ko": "카드키 폴더 안쪽에 적혀 있습니다. 즐거운 투숙 되세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Is breakfast [ _____ ] in the room rate?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "included",
-              "closed",
-              "delayed",
-              "reserved"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "객실 요금에 조식이 포함되어 있나요?",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "'Is ~ included?'는 조식·세금·Wi-Fi 포함 여부를 물을 때 필수입니다."
+            "answer": 2,
+            "explain": "여성은 첫 대사에서 \"Is breakfast included in the room rate?\"(객실 요금에 조식이 포함되어 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "호텔 체크인 & 짐 보관 — 프런트",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "'호텔 체크인 & 짐 보관' 상황에서 여성이 필요한 사항을 묻고 남성(프런트)이 상세히 안내·응대하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"호텔 체크인 & 짐 보관\" 상황에서 프런트과 나누는 실전 대화입니다."
+            "answer": 1,
+            "explain": "여성과 남성(프런트)이 3차례 대화를 주고받으며 '호텔 체크인 & 짐 보관' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "여기 카드키 두 장입니다. 엘리베이터는 왼쪽 모퉁이를 돌면 바로 있습니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Here are your two key cards. The elevator is right around the corner to your left.\")의 의미는 \"여기 카드키 두 장입니다. 엘리베이터는 왼쪽 모퉁이를 돌면 바로 있습니다.\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"Here are your two key cards. The elevator is right around the corner to your left.\"(여기 카드키 두 장입니다. 엘리베이터는 왼쪽 모퉁이를 돌면 바로 있습니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -1157,23 +1241,23 @@
         {
           "prompt": "상대방(프런트)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
+            "No, that is all. Thank you so much!",
             "I do not know your birthday.",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "호텔 체크인 & 짐 보관 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -1228,41 +1312,53 @@
             "role": "프런트",
             "en": "We will also bring up extra towels and reset the Wi-Fi router right away.",
             "ko": "여분 수건도 함께 올려보내고 와이파이 공유기도 바로 재설정해 드리겠습니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you for handling this so quickly.",
+            "ko": "이렇게 빠르게 처리해 주셔서 감사합니다."
+          },
+          {
+            "speaker": "B",
+            "role": "프런트",
+            "en": "Not at all! Please call the front desk anytime if anything else comes up.",
+            "ko": "별말씀을요! 다른 불편한 점이 생기면 언제든 프런트로 전화 주세요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"The air conditioner in my room is not [ _____ ].\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "working",
-              "swimming",
-              "reading",
-              "laughing"
+              "제 방 에어컨이 작동하지 않아요.",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "기기가 고장 났을 때 '~ is not working' 하나로 모든 상황을 설명할 수 있습니다."
+            "explain": "여성은 첫 대사에서 \"The air conditioner in my room is not working.\"(제 방 에어컨이 작동하지 않아요.)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "호텔 객실 문제 해결하기 — 프런트",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "'호텔 객실 문제 해결하기' 상황에서 여성이 필요한 사항을 묻고 남성(프런트)이 상세히 안내·응대하는 대화",
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
             "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"호텔 객실 문제 해결하기\" 상황에서 프런트과 나누는 실전 대화입니다."
+            "explain": "여성과 남성(프런트)이 3차례 대화를 주고받으며 '호텔 객실 문제 해결하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "여분 수건도 함께 올려보내고 와이파이 공유기도 바로 재설정해 드리겠습니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "여분 수건도 함께 올려보내고 와이파이 공유기도 바로 재설정해 드리겠습니다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"We will also bring up extra towels and reset the Wi-Fi router right away.\")의 의미는 \"여분 수건도 함께 올려보내고 와이파이 공유기도 바로 재설정해 드리겠습니다.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"We will also bring up extra towels and reset the Wi-Fi router right away.\"(여분 수건도 함께 올려보내고 와이파이 공유기도 바로 재설정해 드리겠습니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -1317,12 +1413,12 @@
         {
           "prompt": "방에 와이파이가 연결되지 않아 프런트에 문의하려고 합니다. 가장 자연스러운 표현은?",
           "choices": [
-            "I cannot connect to the Wi-Fi in my room.",
             "Please sell me a new telephone.",
             "My pillow is too expensive.",
+            "I cannot connect to the Wi-Fi in my room.",
             "Where is the airport subway?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'I can't connect to the Wi-Fi.'로 연결 문제를 바로 전달할 수 있습니다."
         },
         {
@@ -1339,12 +1435,12 @@
         {
           "prompt": "호텔 객실 문제 해결하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -1399,41 +1495,53 @@
             "role": "바리스타",
             "en": "One iced oat latte with less ice to go. Your order will be ready at the pick-up counter shortly.",
             "ko": "얼음 적게 넣은 아이스 귀리 라떼 포장 한 잔입니다. 곧 픽업 카운터에서 받으실 수 있습니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Great, thanks! Do you also have any gluten-free pastries?",
+            "ko": "좋아요, 감사합니다! 글루텐 프리 빵 종류도 있나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "바리스타",
+            "en": "Yes, our almond muffins in the display case are gluten-free.",
+            "ko": "네, 진열장에 있는 아몬드 머핀이 글루텐 프리 제품입니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Can I get an iced latte with [ _____ ] milk, please?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "oat",
-              "coat",
-              "boat",
-              "note"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "귀리 우유로 바꾼 아이스 라떼 한 잔 주시겠어요?",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "카페에서 옵션을 추가할 때는 'with + 재료(oat milk / less ice)'를 붙입니다."
+            "answer": 2,
+            "explain": "여성은 첫 대사에서 \"Can I get an iced latte with oat milk, please?\"(귀리 우유로 바꾼 아이스 라떼 한 잔 주시겠어요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "카페에서 음료 커스텀 주문하기 — 바리스타",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "'카페에서 음료 커스텀 주문하기' 상황에서 여성이 필요한 사항을 묻고 남성(바리스타)이 상세히 안내·응대하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"카페에서 음료 커스텀 주문하기\" 상황에서 바리스타과 나누는 실전 대화입니다."
+            "answer": 1,
+            "explain": "여성과 남성(바리스타)이 3차례 대화를 주고받으며 '카페에서 음료 커스텀 주문하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "얼음 적게 넣은 아이스 귀리 라떼 포장 한 잔입니다. 곧 픽업 카운터에서 받으실 수 있습니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"One iced oat latte with less ice to go. Your order will be ready at the pick-up counter shortly.\")의 의미는 \"얼음 적게 넣은 아이스 귀리 라떼 포장 한 잔입니다. 곧 픽업 카운터에서 받으실 수 있습니다.\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"One iced oat latte with less ice to go. Your order will be ready at the pick-up counter shortly.\"(얼음 적게 넣은 아이스 귀리 라떼 포장 한 잔입니다. 곧 픽업 카운터에서 받으실 수 있습니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -1490,12 +1598,12 @@
         {
           "prompt": "바리스타가 'For here or to go?'라고 물었습니다. 가지고 나가서 마실 때 알맞은 답은?",
           "choices": [
-            "To go, please.",
             "I am going home tomorrow.",
+            "To go, please.",
             "Here is my coffee bean.",
             "Yes, I like the chair."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "포장할 때는 간단하게 'To go, please.'라고 답합니다."
         },
         {
@@ -1512,12 +1620,12 @@
         {
           "prompt": "카페에서 음료 커스텀 주문하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
+            "Sorry, could you speak a little slower, please?",
             "Why are you talking so loud today?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -1572,41 +1680,53 @@
             "role": "직원",
             "en": "Great, I have put your name on the waiting list for the patio. We will call you shortly.",
             "ko": "좋습니다, 테라스 대기 명단에 성함을 올려두었습니다. 곧 불러드리겠습니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Ten minutes is totally fine. Can we look at the menu while we wait?",
+            "ko": "10분이면 괜찮아요. 기다리는 동안 메뉴판을 먼저 볼 수 있을까요?"
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "Certainly! Here are two menus, and I will call you as soon as your table is ready.",
+            "ko": "물론이죠! 메뉴판 두 개 드릴게요, 자리가 나면 바로 불러드리겠습니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Do you have a table [ _____ ] for three people?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "available",
-              "delicious",
-              "expensive",
-              "crowded"
+              "세 명 앉을 수 있는 빈 자리가 있나요?",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "'Do you have a table available for + 인원?'은 예약 없이 식당에 갔을 때 필수입니다."
+            "explain": "여성은 첫 대사에서 \"Do you have a table available for three people?\"(세 명 앉을 수 있는 빈 자리가 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "식당 예약 & 자리 요청하기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "'식당 예약 & 자리 요청하기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"식당 예약 & 자리 요청하기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 2,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '식당 예약 & 자리 요청하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "좋습니다, 테라스 대기 명단에 성함을 올려두었습니다. 곧 불러드리겠습니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "좋습니다, 테라스 대기 명단에 성함을 올려두었습니다. 곧 불러드리겠습니다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Great, I have put your name on the waiting list for the patio. We will call you shortly.\")의 의미는 \"좋습니다, 테라스 대기 명단에 성함을 올려두었습니다. 곧 불러드리겠습니다.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"Great, I have put your name on the waiting list for the patio. We will call you shortly.\"(좋습니다, 테라스 대기 명단에 성함을 올려두었습니다. 곧 불러드리겠습니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -1660,23 +1780,23 @@
         {
           "prompt": "야외 테라스 자리에 앉고 싶습니다. 직원에게 정중히 요청하는 말로 가장 적절한 것은?",
           "choices": [
-            "Could we sit outside on the patio?",
             "Please move the kitchen outside.",
             "I do not want any food.",
+            "Could we sit outside on the patio?",
             "Where is the hotel elevator?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'Could we sit outside / by the window?'로 원하는 좌석을 정중히 요청할 수 있습니다."
         },
         {
           "prompt": "상대방(직원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
+            "No, that is all. Thank you so much!",
             "I do not know your birthday.",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
@@ -1742,41 +1862,53 @@
             "role": "직원",
             "en": "No worries at all—neither dish contains peanuts, and we can easily make the pasta mild for you.",
             "ko": "걱정 마세요, 두 요리 모두 땅콩이 들어가지 않으며 파스타는 덜 맵게 조리해 드릴 수 있습니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "That sounds delicious! I will have the mild seafood pasta then.",
+            "ko": "정말 맛있겠네요! 그럼 덜 매운 해산물 파스타로 할게요."
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "Excellent choice! Your food will be out in about fifteen minutes.",
+            "ko": "훌륭한 선택입니다! 음식은 약 15분 뒤에 나올 예정입니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Could you [ _____ ] something popular on the menu?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "recommend",
-              "cancel",
-              "exchange",
-              "borrow"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "메뉴 중 인기 있는 걸 추천해 주실 수 있나요?",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "'Could you recommend ~?'는 현지 맛집에서 직원의 추천을 받을 때 가장 유용합니다."
+            "answer": 1,
+            "explain": "여성은 첫 대사에서 \"Could you recommend something popular on the menu?\"(메뉴 중 인기 있는 걸 추천해 주실 수 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "식당 메뉴 추천 & 알레르기 확인 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'식당 메뉴 추천 & 알레르기 확인' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"식당 메뉴 추천 & 알레르기 확인\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '식당 메뉴 추천 & 알레르기 확인' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "걱정 마세요, 두 요리 모두 땅콩이 들어가지 않으며 파스타는 덜 맵게 조리해 드릴 수 있습니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "걱정 마세요, 두 요리 모두 땅콩이 들어가지 않으며 파스타는 덜 맵게 조리해 드릴 수 있습니다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"No worries at all—neither dish contains peanuts, and we can easily make the pasta mild for you.\")의 의미는 \"걱정 마세요, 두 요리 모두 땅콩이 들어가지 않으며 파스타는 덜 맵게 조리해 드릴 수 있습니다.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"No worries at all—neither dish contains peanuts, and we can easily make the pasta mild for you.\"(걱정 마세요, 두 요리 모두 땅콩이 들어가지 않으며 파스타는 덜 맵게 조리해 드릴 수 있습니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -1828,23 +1960,23 @@
         {
           "prompt": "음식이 너무 맵지 않았으면 좋겠습니다. 주문할 때 직원에게 어떻게 말할까요?",
           "choices": [
-            "Could you make it not too spicy, please?",
             "Please put maximum chili peppers.",
             "I am allergic to the menu.",
-            "This chair is too spicy."
+            "This chair is too spicy.",
+            "Could you make it not too spicy, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "'make it not too spicy / less salty' 패턴으로 간이나 맵기를 조절할 수 있습니다."
         },
         {
           "prompt": "상대방(직원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
-            "Give me five blankets yesterday."
+            "Give me five blankets yesterday.",
+            "No, that is all. Thank you so much!"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
@@ -1910,41 +2042,53 @@
             "role": "직원",
             "en": "Here are your receipts and your takeaway box. Thank you for dining with us tonight!",
             "ko": "여기 영수증과 포장 용기입니다. 오늘 방문해 주셔서 감사합니다!"
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you so much. The food was truly amazing tonight!",
+            "ko": "정말 감사합니다. 오늘 저녁 음식 정말 훌륭했어요!"
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "We are so glad you enjoyed it! We hope to see you again soon.",
+            "ko": "맛있게 드셨다니 기쁩니다! 다음에 또 방문해 주세요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Could we [ _____ ] the bill between the two of us?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "split",
-              "cook",
-              "park",
-              "build"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "두 사람이서 계산서를 나눠서 결제할 수 있을까요?",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "'split the bill'은 친구들과 각자 나눠 계산(더치페이)할 때 쓰는 핵심 표현입니다."
+            "answer": 2,
+            "explain": "여성은 첫 대사에서 \"Could we split the bill between the two of us?\"(두 사람이서 계산서를 나눠서 결제할 수 있을까요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "계산서 요청 & 더치페이하기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'계산서 요청 & 더치페이하기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"계산서 요청 & 더치페이하기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '계산서 요청 & 더치페이하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
               "여기 영수증과 포장 용기입니다. 오늘 방문해 주셔서 감사합니다!",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Here are your receipts and your takeaway box. Thank you for dining with us tonight!\")의 의미는 \"여기 영수증과 포장 용기입니다. 오늘 방문해 주셔서 감사합니다!\"입니다."
+            "answer": 2,
+            "explain": "남성은 대화 중 \"Here are your receipts and your takeaway box. Thank you for dining with us tonight!\"(여기 영수증과 포장 용기입니다. 오늘 방문해 주셔서 감사합니다!)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -1999,12 +2143,12 @@
         {
           "prompt": "음식이 남아서 포장해 가고 싶습니다. 직원에게 어떻게 부탁할까요?",
           "choices": [
-            "Could I get a box to go, please?",
             "Please throw away my plate.",
+            "Could I get a box to go, please?",
             "Can I wash the dishes here?",
             "Where is the boarding gate?"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "남은 음식을 포장할 때는 'a box to go' 또는 'a takeaway box'를 요청합니다."
         },
         {
@@ -2021,12 +2165,12 @@
         {
           "prompt": "계산서 요청 & 더치페이하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -2081,41 +2225,53 @@
             "role": "현지인",
             "en": "You will see the big glass museum right across from the subway entrance. About seven minutes on foot.",
             "ko": "지하철 입구 바로 맞은편에 큰 유리 박물관이 보일 거예요. 걸어서 7분 정도 걸립니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "That is super clear. Thank you so much for your help!",
+            "ko": "정말 알기 쉽네요. 도와주셔서 진심으로 감사합니다!"
+          },
+          {
+            "speaker": "B",
+            "role": "현지인",
+            "en": "You are very welcome! The museum cafe inside is great too, enjoy!",
+            "ko": "천만에요! 박물관 안 카페도 아주 좋으니 즐겁게 구경하세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"How long does it take to get there on [ _____ ]?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "foot",
-              "sale",
-              "time",
-              "board"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "걸어서 거기까지 얼마나 걸리나요?",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "'on foot'은 '걸어서'라는 뜻의 관용 표현입니다."
+            "answer": 2,
+            "explain": "여성은 첫 대사에서 \"How long does it take to get there on foot?\"(걸어서 거기까지 얼마나 걸리나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "길 묻고 방향 확인하기 — 현지인",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "'길 묻고 방향 확인하기' 상황에서 여성이 필요한 사항을 묻고 남성(현지인)이 상세히 안내·응대하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"길 묻고 방향 확인하기\" 상황에서 현지인과 나누는 실전 대화입니다."
+            "answer": 2,
+            "explain": "여성과 남성(현지인)이 3차례 대화를 주고받으며 '길 묻고 방향 확인하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "지하철 입구 바로 맞은편에 큰 유리 박물관이 보일 거예요. 걸어서 7분 정도 걸립니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "지하철 입구 바로 맞은편에 큰 유리 박물관이 보일 거예요. 걸어서 7분 정도 걸립니다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"You will see the big glass museum right across from the subway entrance. About seven minutes on foot.\")의 의미는 \"지하철 입구 바로 맞은편에 큰 유리 박물관이 보일 거예요. 걸어서 7분 정도 걸립니다.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"You will see the big glass museum right across from the subway entrance. About seven minutes on foot.\"(지하철 입구 바로 맞은편에 큰 유리 박물관이 보일 거예요. 걸어서 7분 정도 걸립니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -2172,34 +2328,34 @@
         {
           "prompt": "지도를 보여주며 현지인에게 박물관 가는 길을 묻고 싶습니다. 가장 예의 바른 표현은?",
           "choices": [
-            "Excuse me, could you tell me how to get to the museum?",
             "Hey, drive me to the museum now.",
+            "Excuse me, could you tell me how to get to the museum?",
             "Why is the museum so old?",
             "I do not like this street."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'Excuse me, could you tell me how to get to ~?'가 가장 정중합니다."
         },
         {
           "prompt": "상대방(현지인)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
-            "Give me five blankets yesterday."
+            "Give me five blankets yesterday.",
+            "No, that is all. Thank you so much!"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "길 묻고 방향 확인하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -2254,41 +2410,53 @@
             "role": "기사님",
             "en": "Yes, I accept credit cards and Apple Pay. I will drop you off right at the main entrance.",
             "ko": "네, 신용카드와 애플페이 모두 가능합니다. 정문 바로 앞에 내려드릴게요."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Awesome, thank you. Do you mind if I open the window a little?",
+            "ko": "좋아요, 감사합니다. 창문을 조금 열어도 괜찮을까요?"
+          },
+          {
+            "speaker": "B",
+            "role": "기사님",
+            "en": "Go right ahead! Feel free to let me know if you want the AC on too.",
+            "ko": "물론이죠! 에어컨이 필요하시면 언제든 편하게 말씀해 주세요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Could you [ _____ ] me off right in front of the station?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "drop",
-              "pick",
-              "push",
-              "jump"
+              "역 바로 앞에 내려주실 수 있나요?",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "'drop me off'는 차에서 '나를 내려주다', 'pick me up'은 '태우러 오다'입니다."
+            "explain": "여성은 첫 대사에서 \"Could you drop me off right in front of the station?\"(역 바로 앞에 내려주실 수 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "택시·우버 타고 목적지 설명하기 — 기사님",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'택시·우버 타고 목적지 설명하기' 상황에서 여성이 필요한 사항을 묻고 남성(기사님)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"택시·우버 타고 목적지 설명하기\" 상황에서 기사님과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(기사님)이 3차례 대화를 주고받으며 '택시·우버 타고 목적지 설명하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
               "네, 신용카드와 애플페이 모두 가능합니다. 정문 바로 앞에 내려드릴게요.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
             "answer": 0,
-            "explain": "B의 마지막 대사(\"Yes, I accept credit cards and Apple Pay. I will drop you off right at the main entrance.\")의 의미는 \"네, 신용카드와 애플페이 모두 가능합니다. 정문 바로 앞에 내려드릴게요.\"입니다."
+            "explain": "남성은 대화 중 \"Yes, I accept credit cards and Apple Pay. I will drop you off right at the main entrance.\"(네, 신용카드와 애플페이 모두 가능합니다. 정문 바로 앞에 내려드릴게요.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -2345,12 +2513,12 @@
         {
           "prompt": "택시에서 신용카드 결제가 가능한지 기사님께 미리 확인하고 싶습니다. 알맞은 질문은?",
           "choices": [
-            "Do you accept credit cards?",
             "Can I drive your taxi?",
             "How old is this car?",
+            "Do you accept credit cards?",
             "Where is my luggage storage?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'Do you accept credit cards?' 또는 'Can I pay by card?'로 결제 수단을 확인합니다."
         },
         {
@@ -2367,12 +2535,12 @@
         {
           "prompt": "택시·우버 타고 목적지 설명하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -2427,41 +2595,53 @@
             "role": "역무원",
             "en": "If you plan to ride more than three times today, a one-day pass will save you money.",
             "ko": "오늘 세 번 이상 타실 예정이라면 1일 패스가 훨씬 저렴합니다."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "A one-day pass sounds much better. I will take one of those, please.",
+            "ko": "1일 패스가 훨씬 좋겠네요. 그걸로 한 장 주세요."
+          },
+          {
+            "speaker": "B",
+            "role": "역무원",
+            "en": "Here you go! Just tap it on the blue reader at the gate. Have fun!",
+            "ko": "여기 있습니다! 개찰구 파란 단말기에 태그하시면 됩니다. 즐거운 하루 보내세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Which [ _____ ] should I take for the city center?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "platform",
-              "blanket",
-              "receipt",
-              "pharmacy"
+              "도심으로 가려면 몇 번 승강장에서 타야 하나요?",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "기차·지하철 타는 곳(승강장)은 'platform'이라고 합니다."
+            "explain": "여성은 첫 대사에서 \"Which platform should I take for the city center?\"(도심으로 가려면 몇 번 승강장에서 타야 하나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "지하철·버스 티켓 구매하기 — 역무원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'지하철·버스 티켓 구매하기' 상황에서 여성이 필요한 사항을 묻고 남성(역무원)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"지하철·버스 티켓 구매하기\" 상황에서 역무원과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(역무원)이 3차례 대화를 주고받으며 '지하철·버스 티켓 구매하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "오늘 세 번 이상 타실 예정이라면 1일 패스가 훨씬 저렴합니다.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"If you plan to ride more than three times today, a one-day pass will save you money.\")의 의미는 \"오늘 세 번 이상 타실 예정이라면 1일 패스가 훨씬 저렴합니다.\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"If you plan to ride more than three times today, a one-day pass will save you money.\"(오늘 세 번 이상 타실 예정이라면 1일 패스가 훨씬 저렴합니다.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -2515,34 +2695,34 @@
         {
           "prompt": "지하철 역무원에게 하루 무제한 교통패스를 사고 싶다고 말할 때 가장 자연스러운 표현은?",
           "choices": [
-            "I would like to buy a one-day pass, please.",
             "Please stop the subway train.",
             "I want to sell my bus card.",
+            "I would like to buy a one-day pass, please.",
             "Where is the hotel breakfast?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "1일 교통권은 'one-day pass' 또는 'day pass'라고 합니다."
         },
         {
           "prompt": "상대방(역무원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
+            "No, that is all. Thank you so much!",
             "I do not know your birthday.",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "지하철·버스 티켓 구매하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -2597,41 +2777,53 @@
             "role": "직원",
             "en": "And sure, I would be happy to take a photo of you two! Ready? One, two, three!",
             "ko": "그리고 물론이죠, 두 분 사진 기꺼이 찍어드릴게요! 준비되셨나요? 하나, 둘, 셋!"
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Oh, it came out so well! Thank you for being so kind.",
+            "ko": "와, 사진 정말 잘 나왔네요! 친절하게 찍어주셔서 감사합니다."
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "My pleasure! Do not miss the rooftop view on the fourth floor.",
+            "ko": "천만에요! 4층 옥상 전망대도 꼭 들러보세요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Would you mind taking a [ _____ ] of us?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "picture",
-              "ticket",
-              "coffee",
-              "jacket"
+              "저희 사진 좀 찍어주실 수 있으실까요?",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "'Would you mind ~ing?'는 낯선 사람에게 정중하게 부탁할 때 최고급 표현입니다."
+            "explain": "여성은 첫 대사에서 \"Would you mind taking a picture of us?\"(저희 사진 좀 찍어주실 수 있으실까요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "관광지 티켓 예매 & 사진 부탁하기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "'관광지 티켓 예매 & 사진 부탁하기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"관광지 티켓 예매 & 사진 부탁하기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 2,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '관광지 티켓 예매 & 사진 부탁하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "그리고 물론이죠, 두 분 사진 기꺼이 찍어드릴게요! 준비되셨나요? 하나, 둘, 셋!",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"And sure, I would be happy to take a photo of you two! Ready? One, two, three!\")의 의미는 \"그리고 물론이죠, 두 분 사진 기꺼이 찍어드릴게요! 준비되셨나요? 하나, 둘, 셋!\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"And sure, I would be happy to take a photo of you two! Ready? One, two, three!\"(그리고 물론이죠, 두 분 사진 기꺼이 찍어드릴게요! 준비되셨나요? 하나, 둘, 셋!)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -2681,12 +2873,12 @@
         {
           "prompt": "박물관에서 한국어 오디오 가이드가 있는지 묻고 싶습니다. 가장 적절한 질문은?",
           "choices": [
-            "Do you have a Korean audio guide?",
             "Can I paint on this wall?",
+            "Do you have a Korean audio guide?",
             "Where is the airplane meal?",
             "Please give me a suitcase."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'Do you have a Korean audio guide / brochure?'로 한국어 안내를 확인할 수 있습니다."
         },
         {
@@ -2703,12 +2895,12 @@
         {
           "prompt": "관광지 티켓 예매 & 사진 부탁하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -2763,41 +2955,53 @@
             "role": "직원",
             "en": "The fitting rooms are right at the back on your left. Let me know if you need another size.",
             "ko": "탈의실은 뒤쪽 왼쪽에 있습니다. 다른 사이즈가 필요하시면 언제든 불러주세요."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you! I will try on the black one first.",
+            "ko": "감사합니다! 먼저 검은색부터 입어볼게요."
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "Sounds good! Take your time, and I will be right outside if you need help.",
+            "ko": "좋습니다! 천천히 입어보시고 필요하시면 바로 밖에 있으니 불러주세요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Do you have this jacket in a [ _____ ] size?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "larger",
-              "faster",
-              "louder",
-              "heavier"
+              "이 재킷 더 큰 사이즈 있나요?",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "다른 사이즈나 색상을 찾을 때 'in a larger size / in black'을 붙입니다."
+            "explain": "여성은 첫 대사에서 \"Do you have this jacket in a larger size?\"(이 재킷 더 큰 사이즈 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "옷 가게에서 사이즈·피팅 문의하기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "'옷 가게에서 사이즈·피팅 문의하기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"옷 가게에서 사이즈·피팅 문의하기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 1,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '옷 가게에서 사이즈·피팅 문의하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
               "탈의실은 뒤쪽 왼쪽에 있습니다. 다른 사이즈가 필요하시면 언제든 불러주세요.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
             "answer": 0,
-            "explain": "B의 마지막 대사(\"The fitting rooms are right at the back on your left. Let me know if you need another size.\")의 의미는 \"탈의실은 뒤쪽 왼쪽에 있습니다. 다른 사이즈가 필요하시면 언제든 불러주세요.\"입니다."
+            "explain": "남성은 대화 중 \"The fitting rooms are right at the back on your left. Let me know if you need another size.\"(탈의실은 뒤쪽 왼쪽에 있습니다. 다른 사이즈가 필요하시면 언제든 불러주세요.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -2853,12 +3057,12 @@
         {
           "prompt": "가게 직원이 'Can I help you find anything?'이라고 물었는데, 그냥 둘러보는 중일 때 알맞은 답은?",
           "choices": [
-            "No thanks, I am just looking around.",
             "Yes, I will buy the whole building.",
             "Please close the store now.",
-            "Where is the customs office?"
+            "Where is the customs office?",
+            "No thanks, I am just looking around."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "'I am just looking around.'(그냥 둘러보고 있어요)는 해외 쇼핑 필수 회화입니다."
         },
         {
@@ -2875,12 +3079,12 @@
         {
           "prompt": "옷 가게에서 사이즈·피팅 문의하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
+            "Sorry, could you speak a little slower, please?",
             "Why are you talking so loud today?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -2935,41 +3139,53 @@
             "role": "직원",
             "en": "I have prepared your tax refund form and gift-wrapped the souvenirs for you. Have a great flight!",
             "ko": "텍스 리펀 서류를 준비했고 기념품은 선물 포장해 드렸습니다. 즐거운 비행 되세요!"
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you! Do I submit this refund form at the airport?",
+            "ko": "감사합니다! 이 환급 서류는 공항에서 제출하면 되나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "Yes, just show the form and your receipt at the customs desk before security.",
+            "ko": "네, 보안 검색 전 세관 데스크에 서류와 영수증을 보여주시면 됩니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Can I get a tax [ _____ ] form for this purchase?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "refund",
-              "airport",
-              "breakfast",
-              "blanket"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다.",
+              "이 구매 건에 대해 세금 환급(텍스 리펀) 서류를 받을 수 있나요?"
             ],
-            "answer": 0,
-            "explain": "해외 쇼핑 후 세금 환급은 'tax refund' 또는 'tax-free'라고 요청합니다."
+            "answer": 3,
+            "explain": "여성은 첫 대사에서 \"Can I get a tax refund form for this purchase?\"(이 구매 건에 대해 세금 환급(텍스 리펀) 서류를 받을 수 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "기념품 쇼핑 & 텍스 리펀 요청하기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "'기념품 쇼핑 & 텍스 리펀 요청하기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"기념품 쇼핑 & 텍스 리펀 요청하기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 1,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '기념품 쇼핑 & 텍스 리펀 요청하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
               "텍스 리펀 서류를 준비했고 기념품은 선물 포장해 드렸습니다. 즐거운 비행 되세요!",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
             "answer": 0,
-            "explain": "B의 마지막 대사(\"I have prepared your tax refund form and gift-wrapped the souvenirs for you. Have a great flight!\")의 의미는 \"텍스 리펀 서류를 준비했고 기념품은 선물 포장해 드렸습니다. 즐거운 비행 되세요!\"입니다."
+            "explain": "남성은 대화 중 \"I have prepared your tax refund form and gift-wrapped the souvenirs for you. Have a great flight!\"(텍스 리펀 서류를 준비했고 기념품은 선물 포장해 드렸습니다. 즐거운 비행 되세요!)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -3023,12 +3239,12 @@
         {
           "prompt": "기념품 가게에서 물건 가격을 물어보고 싶습니다. 가장 자연스러운 표현은?",
           "choices": [
-            "How much is this keychain?",
             "How long is this keychain?",
             "Where does this keychain sleep?",
+            "How much is this keychain?",
             "Why is this keychain hungry?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "가격을 물을 때는 'How much is this?'(단수) / 'How much are these?'(복수)를 씁니다."
         },
         {
@@ -3105,41 +3321,53 @@
             "role": "직원",
             "en": "I have processed the exchange for the new item. Please keep this updated receipt just in case.",
             "ko": "새 상품으로 교환 처리해 드렸습니다. 혹시 모르니 이 새 영수증을 보관해 주세요."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "I really appreciate how smooth that was. Thank you!",
+            "ko": "이렇게 매끄럽게 처리해 주셔서 정말 감사합니다!"
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "Happy to help! Have a wonderful rest of your trip.",
+            "ko": "도움이 되어 기쁩니다! 남은 여행도 멋지게 보내세요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"I would like to [ _____ ] this for a different color.\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "exchange",
-              "deliver",
-              "prepare",
-              "celebrate"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "이걸 다른 색상으로 교환하고 싶습니다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
-            "answer": 0,
-            "explain": "교환은 'exchange A for B', 환불은 'get a refund'를 사용합니다."
+            "answer": 1,
+            "explain": "여성은 첫 대사에서 \"I would like to exchange this for a different color.\"(이걸 다른 색상으로 교환하고 싶습니다.)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "물건 교환·환불 요청하기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'물건 교환·환불 요청하기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"물건 교환·환불 요청하기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '물건 교환·환불 요청하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "새 상품으로 교환 처리해 드렸습니다. 혹시 모르니 이 새 영수증을 보관해 주세요.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "새 상품으로 교환 처리해 드렸습니다. 혹시 모르니 이 새 영수증을 보관해 주세요."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"I have processed the exchange for the new item. Please keep this updated receipt just in case.\")의 의미는 \"새 상품으로 교환 처리해 드렸습니다. 혹시 모르니 이 새 영수증을 보관해 주세요.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"I have processed the exchange for the new item. Please keep this updated receipt just in case.\"(새 상품으로 교환 처리해 드렸습니다. 혹시 모르니 이 새 영수증을 보관해 주세요.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -3191,34 +3419,34 @@
         {
           "prompt": "방금 산 이어폰이 불량이라 환불을 요청하고 싶습니다. 가장 명확한 표현은?",
           "choices": [
-            "It is defective. Can I get a refund, please?",
             "It is delicious. Can I eat more?",
             "I want to visit the museum.",
+            "It is defective. Can I get a refund, please?",
             "Please check in my suitcase."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'defective'(불량인) 또는 'broken'(고장 난)과 'get a refund'(환불받다)를 함께 씁니다."
         },
         {
           "prompt": "상대방(직원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
-            "Give me five blankets yesterday."
+            "Give me five blankets yesterday.",
+            "No, that is all. Thank you so much!"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "물건 교환·환불 요청하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
+            "Sorry, could you speak a little slower, please?",
             "Why are you talking so loud today?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -3273,41 +3501,53 @@
             "role": "약사",
             "en": "Take one tablet after a meal, up to three times a day, and drink plenty of water.",
             "ko": "식후에 하루 최대 세 번, 한 알씩 드시고 물을 충분히 마셔 주세요."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Got it, one tablet after meals. Can I take it with coffee?",
+            "ko": "알겠습니다, 식후 한 알이요. 커피랑 같이 먹어도 되나요?"
+          },
+          {
+            "speaker": "B",
+            "role": "약사",
+            "en": "Plain water is much better so it does not upset your stomach. Feel better soon!",
+            "ko": "속이 불편하지 않게 생수와 함께 드시는 게 좋습니다. 빨리 쾌차하세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Do you have anything for a [ _____ ] and fever?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "headache",
-              "suitcase",
-              "platform",
-              "souvenir"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다.",
+              "두통과 열에 먹는 약이 있나요?"
             ],
-            "answer": 0,
-            "explain": "약국에서 증상에 맞는 약을 찾을 때 'Do you have anything for + 증상?'이 만능입니다."
+            "answer": 3,
+            "explain": "여성은 첫 대사에서 \"Do you have anything for a headache and fever?\"(두통과 열에 먹는 약이 있나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "약국에서 증상 설명하고 약 사기 — 약사",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'약국에서 증상 설명하고 약 사기' 상황에서 여성이 필요한 사항을 묻고 남성(약사)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"약국에서 증상 설명하고 약 사기\" 상황에서 약사과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(약사)이 3차례 대화를 주고받으며 '약국에서 증상 설명하고 약 사기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "식후에 하루 최대 세 번, 한 알씩 드시고 물을 충분히 마셔 주세요.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "식후에 하루 최대 세 번, 한 알씩 드시고 물을 충분히 마셔 주세요."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"Take one tablet after a meal, up to three times a day, and drink plenty of water.\")의 의미는 \"식후에 하루 최대 세 번, 한 알씩 드시고 물을 충분히 마셔 주세요.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"Take one tablet after a meal, up to three times a day, and drink plenty of water.\"(식후에 하루 최대 세 번, 한 알씩 드시고 물을 충분히 마셔 주세요.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -3363,34 +3603,34 @@
         {
           "prompt": "여행 중 소화가 안 되고 배가 아픕니다. 약사에게 증상을 알맞게 설명한 문장은?",
           "choices": [
-            "I have a stomachache and indigestion.",
             "My passport has a fever.",
+            "I have a stomachache and indigestion.",
             "I need a window seat.",
             "Can I split the pharmacy?"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "복통은 'stomachache', 소화불량은 'indigestion'이라고 합니다."
         },
         {
           "prompt": "상대방(약사)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
+            "No, that is all. Thank you so much!",
             "I do not know your birthday.",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "약국에서 증상 설명하고 약 사기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -3445,41 +3685,53 @@
             "role": "직원",
             "en": "Could you unlock the screen to verify it is yours? Great, I am so glad you found it!",
             "ko": "본인 확인을 위해 화면 잠금을 풀어주시겠어요? 다행이네요, 찾으셔서 정말 다행입니다!"
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "I am so relieved! Thank you for keeping it safe.",
+            "ko": "정말 안심되네요! 안전하게 보관해 주셔서 감사합니다."
+          },
+          {
+            "speaker": "B",
+            "role": "직원",
+            "en": "You are very welcome! Just sign this quick pickup form and you are all set.",
+            "ko": "천만에요! 여기 수령 확인서에 서명만 하시면 끝입니다."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"I think I [ _____ ] my phone on the train.\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "left",
-              "built",
-              "cooked",
-              "painted"
+              "열차에 휴대폰을 두고 내린 것 같아요.",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "물건을 어딘가에 '두고 왔다'는 'leave ~ on/in'의 과거형 'left'를 씁니다."
+            "explain": "여성은 첫 대사에서 \"I think I left my phone on the train.\"(열차에 휴대폰을 두고 내린 것 같아요.)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "분실물 센터에서 물건 찾기 — 직원",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의",
+              "'분실물 센터에서 물건 찾기' 상황에서 여성이 필요한 사항을 묻고 남성(직원)이 상세히 안내·응대하는 대화"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"분실물 센터에서 물건 찾기\" 상황에서 직원과 나누는 실전 대화입니다."
+            "answer": 3,
+            "explain": "여성과 남성(직원)이 3차례 대화를 주고받으며 '분실물 센터에서 물건 찾기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
               "본인 확인을 위해 화면 잠금을 풀어주시겠어요? 다행이네요, 찾으셔서 정말 다행입니다!",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
             "answer": 0,
-            "explain": "B의 마지막 대사(\"Could you unlock the screen to verify it is yours? Great, I am so glad you found it!\")의 의미는 \"본인 확인을 위해 화면 잠금을 풀어주시겠어요? 다행이네요, 찾으셔서 정말 다행입니다!\"입니다."
+            "explain": "남성은 대화 중 \"Could you unlock the screen to verify it is yours? Great, I am so glad you found it!\"(본인 확인을 위해 화면 잠금을 풀어주시겠어요? 다행이네요, 찾으셔서 정말 다행입니다!)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -3533,34 +3785,34 @@
         {
           "prompt": "지갑을 잃어버렸다고 안내 데스크에 알릴 때 가장 자연스러운 문장은?",
           "choices": [
-            "I lost my wallet near the entrance.",
             "I bought a new museum ticket.",
             "My wallet is very hungry.",
+            "I lost my wallet near the entrance.",
             "Could I have oat milk?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'I lost my + 물건 + near + 장소'로 분실 사실과 위치를 함께 말합니다."
         },
         {
           "prompt": "상대방(직원)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
+            "No, that is all. Thank you so much!",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "분실물 센터에서 물건 찾기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -3615,41 +3867,53 @@
             "role": "외국인 친구",
             "en": "That sounds awesome! Let us exchange Instagram handles so we can keep in touch.",
             "ko": "정말 멋지네요! 계속 연락할 수 있게 인스타그램 아이디 교환해요."
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Just followed you! Are you free for coffee tomorrow morning?",
+            "ko": "방금 팔로우했어요! 내일 아침에 커피 한잔하실 시간 되세요?"
+          },
+          {
+            "speaker": "B",
+            "role": "외국인 친구",
+            "en": "Definitely! Let us meet at the cafe near the main square at ten.",
+            "ko": "당연하죠! 내일 10시에 중앙 광장 근처 카페에서 만나요."
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"Where are you traveling from? Is this your first [ _____ ]?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "visit",
-              "habit",
-              "planet",
-              "wallet"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다.",
+              "어디에서 여행 오셨어요? 이번이 첫 방문이신가요?"
             ],
-            "answer": 0,
-            "explain": "게스트하우스나 투어에서 외국인 친구와 대화를 트기 가장 좋은 질문입니다."
+            "answer": 3,
+            "explain": "여성은 첫 대사에서 \"Where are you traveling from? Is this your first visit?\"(어디에서 여행 오셨어요? 이번이 첫 방문이신가요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "외국인 친구와 스몰토크 시작하기 — 외국인 친구",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "'외국인 친구와 스몰토크 시작하기' 상황에서 여성이 필요한 사항을 묻고 남성(외국인 친구)이 상세히 안내·응대하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"외국인 친구와 스몰토크 시작하기\" 상황에서 외국인 친구과 나누는 실전 대화입니다."
+            "answer": 2,
+            "explain": "여성과 남성(외국인 친구)이 3차례 대화를 주고받으며 '외국인 친구와 스몰토크 시작하기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
-              "정말 멋지네요! 계속 연락할 수 있게 인스타그램 아이디 교환해요.",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다.",
+              "정말 멋지네요! 계속 연락할 수 있게 인스타그램 아이디 교환해요."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"That sounds awesome! Let us exchange Instagram handles so we can keep in touch.\")의 의미는 \"정말 멋지네요! 계속 연락할 수 있게 인스타그램 아이디 교환해요.\"입니다."
+            "answer": 3,
+            "explain": "남성은 대화 중 \"That sounds awesome! Let us exchange Instagram handles so we can keep in touch.\"(정말 멋지네요! 계속 연락할 수 있게 인스타그램 아이디 교환해요.)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -3707,34 +3971,34 @@
         {
           "prompt": "외국인 친구가 'How are you enjoying your trip so far?'(지금까지 여행 어떠세요?)라고 물었습니다. 자연스러운 답은?",
           "choices": [
-            "I am having an amazing time! The food is great.",
             "My suitcase is twenty kilograms.",
             "I need a tax refund form.",
-            "Turn left at the subway."
+            "Turn left at the subway.",
+            "I am having an amazing time! The food is great."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "'I am having an amazing/great time!'으로 즐거운 기분을 생생하게 표현합니다."
         },
         {
           "prompt": "상대방(외국인 친구)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
             "I do not know your birthday.",
-            "Give me five blankets yesterday."
+            "Give me five blankets yesterday.",
+            "No, that is all. Thank you so much!"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "외국인 친구와 스몰토크 시작하기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
+            "Sorry, could you speak a little slower, please?",
             "I will call the airport police."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -3789,41 +4053,53 @@
             "role": "외국인 친구",
             "en": "Definitely try the street dumplings there—you will love them!",
             "ko": "거기 길거리 만두 꼭 드셔보세요—정말 좋아하실 거예요!"
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "I will definitely go there tonight! Thanks for the great tip.",
+            "ko": "오늘 밤에 꼭 가볼게요! 좋은 꿀팁 정말 고마워요."
+          },
+          {
+            "speaker": "B",
+            "role": "외국인 친구",
+            "en": "Anytime! Send me a photo if you try the dumplings!",
+            "ko": "언제든지요! 만두 드셔보시면 사진 꼭 보내주세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"What do you like to do in your [ _____ ] time?\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "free",
-              "cold",
-              "loud",
-              "late"
+              "여가 시간에 주로 무엇을 하시나요?",
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다."
             ],
             "answer": 0,
-            "explain": "'in your free time'(여가 시간에)은 취미를 물을 때 가장 많이 쓰입니다."
+            "explain": "여성은 첫 대사에서 \"What do you like to do in your free time?\"(여가 시간에 주로 무엇을 하시나요?)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "외국인 친구와 취미·여행지 추천 나누기 — 외국인 친구",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "'외국인 친구와 취미·여행지 추천 나누기' 상황에서 여성이 필요한 사항을 묻고 남성(외국인 친구)이 상세히 안내·응대하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"외국인 친구와 취미·여행지 추천 나누기\" 상황에서 외국인 친구과 나누는 실전 대화입니다."
+            "answer": 1,
+            "explain": "여성과 남성(외국인 친구)이 3차례 대화를 주고받으며 '외국인 친구와 취미·여행지 추천 나누기' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
               "거기 길거리 만두 꼭 드셔보세요—정말 좋아하실 거예요!",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
             "answer": 0,
-            "explain": "B의 마지막 대사(\"Definitely try the street dumplings there—you will love them!\")의 의미는 \"거기 길거리 만두 꼭 드셔보세요—정말 좋아하실 거예요!\"입니다."
+            "explain": "남성은 대화 중 \"Definitely try the street dumplings there—you will love them!\"(거기 길거리 만두 꼭 드셔보세요—정말 좋아하실 거예요!)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -3880,34 +4156,34 @@
         {
           "prompt": "새로 사귄 외국인 친구가 'What do you like to do in your free time?'이라고 물었습니다. 자연스러운 대답은?",
           "choices": [
-            "I enjoy taking photos and trying local food.",
             "My free time is five dollars.",
             "Please fasten your seatbelt.",
-            "No, I lost my boarding pass."
+            "No, I lost my boarding pass.",
+            "I enjoy taking photos and trying local food."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "'I enjoy + 동사-ing' 패턴으로 자신의 취미를 자연스럽게 소개할 수 있습니다."
         },
         {
           "prompt": "상대방(외국인 친구)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
+            "No, that is all. Thank you so much!",
             "I do not know your birthday.",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "외국인 친구와 취미·여행지 추천 나누기 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
@@ -3962,41 +4238,53 @@
             "role": "프런트",
             "en": "It takes about forty minutes to the airport, so you will have plenty of time for duty-free shopping. Safe flight!",
             "ko": "공항까지 40분 정도 걸리니 면세점 쇼핑할 시간도 넉넉하실 거예요. 안전한 비행 되세요!"
+          },
+          {
+            "speaker": "A",
+            "role": "여행자",
+            "en": "Thank you for everything. I will definitely stay here again next time!",
+            "ko": "모든 것에 감사드려요. 다음에 오면 꼭 다시 여기에 머물게요!"
+          },
+          {
+            "speaker": "B",
+            "role": "프런트",
+            "en": "We would love to welcome you back. Have a safe trip home!",
+            "ko": "다시 모실 수 있으면 영광입니다. 조심히 귀국하세요!"
           }
         ],
         "questions": [
           {
-            "question": "대화에서 A가 첫 번째로 말한 핵심 표현 빈칸은? (\"I would like to [ _____ ] out of room five zero two.\")",
+            "question": "이 대화에서 여성이 처음에 원하거나 요청한 내용은 무엇인가?",
             "choices": [
-              "check",
-              "walk",
-              "jump",
-              "sleep"
+              "예약해 둔 일정을 전면 취소하고 위약금을 돌려달라고 요구했다.",
+              "남성에게 현금으로 급전을 빌려달라고 부탁했다.",
+              "이곳의 영업이 끝났으니 당장 문을 닫아달라고 요청했다.",
+              "502호 체크아웃하고 싶습니다."
             ],
-            "answer": 0,
-            "explain": "퇴실할 때는 'I'd like to check out of room + 방 번호'라고 말합니다."
+            "answer": 3,
+            "explain": "여성은 첫 대사에서 \"I would like to check out of room five zero two.\"(502호 체크아웃하고 싶습니다.)라고 말하며 요청을 시작했습니다."
           },
           {
-            "question": "이 4턴 대화가 이루어지고 있는 상황과 화자 B의 역할로 가장 적절한 것은?",
+            "question": "이 대화의 중점 내용(주제)으로 가장 올바른 것은?",
             "choices": [
-              "호텔 체크아웃 & 면세점 귀국 — 프런트",
-              "부동산 계약 상담 — 공인중개사",
-              "병원 치과 수술실 — 치과의사",
-              "대학 입학 면접장 — 면접관"
+              "여성과 남성이 부동산 임대차 계약 기간을 놓고 갈등하는 대화",
+              "'호텔 체크아웃 & 면세점 귀국' 상황에서 여성이 필요한 사항을 묻고 남성(프런트)이 상세히 안내·응대하는 대화",
+              "남성이 여성에게 자동차 엔진 교체 견적을 설명하는 대화",
+              "두 사람이 회사 분기별 회계 감사 보고서를 검토하는 회의"
             ],
-            "answer": 0,
-            "explain": "대화 전체 흐름을 보면 \"호텔 체크아웃 & 면세점 귀국\" 상황에서 프런트과 나누는 실전 대화입니다."
+            "answer": 1,
+            "explain": "여성과 남성(프런트)이 3차례 대화를 주고받으며 '호텔 체크아웃 & 면세점 귀국' 상황을 해결하는 것이 중점 내용입니다."
           },
           {
-            "question": "대화 마지막에 B가 A에게 안내하거나 제안한 내용으로 옳은 것은?",
+            "question": "이 대화의 내용(남성이 여성에게 안내하거나 말한 내용)으로 옳은 것은?",
             "choices": [
+              "남성은 여성의 요청을 도와줄 수 없다며 단호하게 거절했다.",
               "공항까지 40분 정도 걸리니 면세점 쇼핑할 시간도 넉넉하실 거예요. 안전한 비행 되세요!",
-              "지금 당장 서비스를 이용할 수 없으니 내일 다시 오라고 거절했다.",
-              "여권이 만료되어 입국이 불가능하다고 통보했다.",
-              "신용카드 결제가 전면 금지되었다고 안내했다."
+              "남성은 내일 오전까지 이곳이 전면 휴무라고 안내했다.",
+              "남성은 여성에게 다른 도시로 즉시 이동해야 한다고 경고했다."
             ],
-            "answer": 0,
-            "explain": "B의 마지막 대사(\"It takes about forty minutes to the airport, so you will have plenty of time for duty-free shopping. Safe flight!\")의 의미는 \"공항까지 40분 정도 걸리니 면세점 쇼핑할 시간도 넉넉하실 거예요. 안전한 비행 되세요!\"입니다."
+            "answer": 1,
+            "explain": "남성은 대화 중 \"It takes about forty minutes to the airport, so you will have plenty of time for duty-free shopping. Safe flight!\"(공항까지 40분 정도 걸리니 면세점 쇼핑할 시간도 넉넉하실 거예요. 안전한 비행 되세요!)라고 구체적으로 안내했습니다."
           }
         ]
       },
@@ -4054,34 +4342,34 @@
         {
           "prompt": "여행을 마치고 호텔 직원이 'Did you enjoy your stay?'(잘 머무르셨나요?)라고 물었습니다. 따뜻한 마지막 인사로 알맞은 것은?",
           "choices": [
-            "Yes, everything was wonderful. Thank you so much!",
             "No, where is my boarding pass?",
+            "Yes, everything was wonderful. Thank you so much!",
             "Please give me a painkiller.",
             "My flight is a sandwich."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'Everything was wonderful. Thank you!'로 기분 좋게 여행을 마무리할 수 있습니다."
         },
         {
           "prompt": "상대방(프런트)이 친절하게 도와준 뒤 \"Anything else I can help you with?\"라고 물었습니다. 더 필요한 게 없을 때 자연스러운 답은?",
           "choices": [
-            "No, that is all. Thank you so much!",
             "Yes, please close the store now.",
+            "No, that is all. Thank you so much!",
             "I do not know your birthday.",
             "Give me five blankets yesterday."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "\"No, that is all. Thank you so much!\"(아니요, 충분합니다. 정말 감사합니다!)는 만능 마무리 표현입니다."
         },
         {
           "prompt": "호텔 체크아웃 & 면세점 귀국 상황에서 상대방 말이 너무 빨라 잘 못 들었습니다. 정중하게 천천히 다시 말해달라고 부탁할 때 가장 알맞은 말은?",
           "choices": [
-            "Sorry, could you speak a little slower, please?",
             "Stop speaking English to me right now.",
             "Why are you talking so loud today?",
-            "I will call the airport police."
+            "I will call the airport police.",
+            "Sorry, could you speak a little slower, please?"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "실제 해외에서 말이 빠를 때 \"Sorry, could you speak a little slower, please?\"를 바로 써보세요!"
         }
       ],
