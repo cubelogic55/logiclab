@@ -1,0 +1,29 @@
+name: Build Natural English MP3 Audio
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'english_*.json'
+
+permissions:
+  contents: write
+
+jobs:
+  build-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install edge-tts
+        run: pip install edge-tts
+      - name: Generate female+male MP3 dialogues
+        run: python3 scripts/build_english_audio.py
+      - name: Commit generated MP3s
+        run: |
+          git config user.name "LogicLab Audio Bot"
+          git config user.email "bot@logiclab.local"
+          git add audio english_*.json
+          git diff --staged --quiet || (git commit -m "chore: generate natural English MP3 audio" && git push)
