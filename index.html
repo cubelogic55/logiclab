@@ -3344,6 +3344,9 @@
 
   let engSubTab = 'daily'; // 'daily' | 'weak' | 'test'
   let engStep = 0; // 0..4
+  let engSubIdx = 0; // 0..2 within steps 0, 1, 2
+  let engShowScript = false;
+  let engActiveLine = -1;
   let engPendingChoice = null;
   let engOrderSelected = [];
   let engPairSelEn = null;
@@ -3427,6 +3430,57 @@
     }
   }
 
+  let dialoguePlayAbort = false;
+  function stopEnglishSpeech() {
+    dialoguePlayAbort = true;
+    try {
+      if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch {}
+  }
+
+  function speakDialogueLines(lines, rate = 1.0, onLineStart = null, onDone = null) {
+    try {
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 음성 재생을 지원하지 않습니다.');
+        return;
+      }
+      stopEnglishSpeech();
+      dialoguePlayAbort = false;
+      if (!engVoicesList.length) refreshEnglishVoices();
+
+      const voiceA = engVoicesList.find(v => v.name === selectedVoiceName) || engVoicesList[0] || null;
+      const voiceB = engVoicesList.find(v => voiceA && v.name !== voiceA.name && (/Guy|Andrew|Steffan|Brian|Christopher|Male/i.test(v.name) || /Natural|Neural|Google/i.test(v.name)))
+        || engVoicesList.find(v => voiceA && v.name !== voiceA.name)
+        || voiceA;
+
+      let idx = 0;
+      function nextLine() {
+        if (dialoguePlayAbort || idx >= lines.length) {
+          if (onDone) onDone();
+          return;
+        }
+        const line = lines[idx];
+        if (onLineStart) onLineStart(idx);
+        const u = new SpeechSynthesisUtterance(line.en);
+        const chosen = (line.speaker === 'B' ? voiceB : voiceA);
+        if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
+        else u.lang = 'en-US';
+        u.rate = rate;
+        u.pitch = 1.0;
+        u.onend = () => {
+          idx++;
+          setTimeout(nextLine, 260);
+        };
+        u.onerror = () => { if (onDone) onDone(); };
+        window.speechSynthesis.speak(u);
+      }
+      nextLine();
+    } catch {
+      showToast('대화 음성 재생에 실패했습니다.');
+    }
+  }
+
   let externalEngData = {};
   let externalEngThemes = {};
   const loadedEngMonths = new Set();
@@ -3453,11 +3507,13 @@
   function loadEngState(dateStr) {
     const key = getEngStateKey(dateStr);
     let st = storage.get(key, null);
-    if (!st) {
+    if (!st || !st.subDone) {
       st = {
         date: dateStr,
         done: [false, false, false, false, false],
-        correct: [null, null, null, null, null], // true/false for steps 0..3, 'ok'/'weak' for step 4
+        subDone: [[false, false, false], [false, false, false], [false, false, false]],
+        subCorrect: [[null, null, null], [null, null, null], [null, null, null]],
+        correct: [null, null, null, null, null],
         cleared: false
       };
       storage.set(key, st);
@@ -3480,12 +3536,74 @@
     if (el) el.textContent = getWeaknessList().length;
   }
 
+  function normalizeEngLesson(raw) {
+    // Already upgraded TOEIC-dialogue + 3/3/3 format
+    if (raw.listen && Array.isArray(raw.listen.lines) && Array.isArray(raw.orders) && Array.isArray(raw.dialogues)) {
+      return raw;
+    }
+    // Auto-upgrade built-in 8-scenario fallback into rich 4-turn dialogue + 3/3/3 format
+    const lines = [
+      { speaker: 'A', role: '여행자', en: raw.listen.sentence, ko: raw.listen.ko },
+      { speaker: 'B', role: '직원/현지인', en: 'Of course! Let me check that for you right away.', ko: '물론이죠! 바로 확인해 드리겠습니다.' },
+      { speaker: 'A', role: '여행자', en: raw.order.tokens.join(' '), ko: raw.order.ko },
+      { speaker: 'B', role: '직원/현지인', en: 'Sure thing. Anything else I can help you with today?', ko: '네, 알겠습니다. 오늘 더 도와드릴 일이 있을까요?' }
+    ];
+    const listenQs = [
+      {
+        question: `대화에서 A가 말한 핵심 빈칸 표현은? ("${raw.listen.display}")`,
+        choices: raw.listen.choices,
+        answer: Math.max(0, raw.listen.choices.indexOf(raw.listen.blankWord)),
+        explain: raw.listen.explain
+      },
+      {
+        question: '이 대화가 이루어지고 있는 가장 적절한 상황은?',
+        choices: [raw.situation, '병원 응급실 수술 상담', '부동산 아파트 계약', '자동차 정비소 수리'],
+        answer: 0,
+        explain: `전체 대화 맥락은 "${raw.situation}" 상황입니다.`
+      },
+      {
+        question: '대화의 마지막에 B가 A에게 건넨 말의 의도는?',
+        choices: ['추가로 필요한 도움이 있는지 정중히 묻고 있다.', '자리를 비켜 달라고 요청하고 있다.', '요금을 두 배로 내야 한다고 안내하고 있다.', '지금 당장 영업을 종료한다고 말하고 있다.'],
+        answer: 0,
+        explain: '"Anything else I can help you with?"는 추가로 도울 일이 있는지 묻는 대표 표현입니다.'
+      }
+    ];
+    const orders = [
+      raw.order,
+      { ko: raw.listen.ko, tokens: raw.listen.sentence.split(' '), explain: raw.listen.explain },
+      { ko: raw.shadow.ko, tokens: raw.shadow.en.split(' '), explain: '오늘의 대표 핵심 문장 어순입니다.' }
+    ];
+    const dialogues = [
+      raw.dialogue,
+      {
+        prompt: `직원이 "Anything else I can help you with?"라고 물었습니다. "아니요, 충분합니다. 감사합니다!"라고 정중히 답하려면?`,
+        choices: ['No, that is all. Thank you so much!', 'Yes, please close the building.', 'I do not understand your name.', 'Give me five tickets yesterday.'],
+        answer: 0,
+        explain: '"No, that is all. Thank you!"는 더 필요한 게 없을 때 가장 자연스러운 마무리 표현입니다.'
+      },
+      {
+        prompt: `상대방 말이 조금 빨라서 "천천히 한 번 더 말씀해 주시겠어요?"라고 정중히 부탁할 때 가장 알맞은 말은?`,
+        choices: ['Could you speak a little slower, please?', 'Stop talking to me right now.', 'Why are you so fast today?', 'I am speaking louder than you.'],
+        answer: 0,
+        explain: '해외에서 상대방 말이 빠를 때 "Could you speak a little slower, please?"를 꼭 기억해 두세요.'
+      }
+    ];
+    return {
+      situation: raw.situation,
+      listen: { lines, questions: listenQs },
+      orders,
+      dialogues,
+      pairs: raw.pairs,
+      shadow: raw.shadow
+    };
+  }
+
   function getDailyEngLesson(dateStr) {
     if (externalEngData && externalEngData[dateStr]) {
-      return externalEngData[dateStr];
+      return normalizeEngLesson(externalEngData[dateStr]);
     }
     const rng = createRng(`${dateStr}:english:lesson`);
-    return ENG_CURRICULUM[Math.floor(rng() * ENG_CURRICULUM.length)];
+    return normalizeEngLesson(ENG_CURRICULUM[Math.floor(rng() * ENG_CURRICULUM.length)]);
   }
 
   function checkEngAllDone(st) {
@@ -3519,17 +3637,19 @@
     document.getElementById('eng-theme-badge').textContent = `테마: ${themeTitle}`;
     document.getElementById('eng-situation-label').textContent = `오늘의 상황: ${lesson.situation}`;
 
-    const stepLabels = ['🎧 듣기', '🧩 어순', '💬 회화', '🃏 단어', '🗣️ 섀도잉'];
+    const stepLabels = ['🎧 듣기(3)', '🧩 어순(3)', '💬 회화(3)', '🃏 단어', '🗣️ 섀도잉'];
     const stepper = document.getElementById('eng-stepper');
     stepper.innerHTML = stepLabels.map((lbl, i) => {
       let cls = 'bg-slate-100 text-slate-600 border-slate-200';
-      if (st.done[i]) cls = st.correct[i] === false ? 'bg-amber-50 text-amber-800 border-amber-300' : 'bg-emerald-50 text-emerald-700 border-emerald-300';
+      if (st.done[i]) cls = 'bg-emerald-50 text-emerald-700 border-emerald-300';
       if (i === engStep && !st.cleared) cls += ' ring-2 ring-violet-500 font-black';
       return `<button data-eng-step="${i}" class="px-2 py-1 rounded-lg text-[11px] font-bold border transition ${cls}">${st.done[i] ? '✅ ' : ''}${lbl}</button>`;
     }).join('');
     stepper.querySelectorAll('[data-eng-step]').forEach(btn => {
       btn.addEventListener('click', () => {
+        stopEnglishSpeech();
         engStep = Number(btn.dataset.engStep);
+        engSubIdx = 0;
         engPendingChoice = null;
         engOrderSelected = [];
         engPairSelEn = null;
@@ -3546,87 +3666,144 @@
     resCard.classList.toggle('hidden', !showRes);
 
     if (showRes) {
-      const score4 = [0, 1, 2, 3].filter(i => st.correct[i] === true).length;
+      const totalCorrect = [0, 1, 2].reduce((acc, s) => acc + st.subCorrect[s].filter(x => x === true).length, 0);
       const shadowTxt = st.correct[4] === 'weak' ? '섀도잉 약점 저장됨' : '섀도잉 완료';
-      document.getElementById('eng-result-stats').textContent = `상황: ${lesson.situation} · 퀴즈 ${score4}/4 정답 · ${shadowTxt}`;
-      document.getElementById('eng-share-preview').textContent = `🗣️ 로직랩 데일리 영어 #${pNum} (✈️ ${lesson.situation}) | 퀴즈 ${score4}/4 · ${shadowTxt}`;
+      document.getElementById('eng-result-stats').textContent = `상황: ${lesson.situation} · 듣기·어순·회화 ${totalCorrect}/9 정답 · ${shadowTxt}`;
+      document.getElementById('eng-share-preview').textContent = `🗣️ 로직랩 데일리 영어 #${pNum} (✈️ ${lesson.situation}) | ${totalCorrect}/9 정답 · ${shadowTxt}`;
       return;
     }
 
     const doneNow = st.done[engStep];
     if (engStep === 0) {
-      // Step 1: Listening fill-in-the-blank
-      const q = lesson.listen;
+      // Step 1: TOEIC Part 3 Style 4-Turn Dialogue + 3 Listening Questions
+      const lines = lesson.listen.lines;
+      const qs = lesson.listen.questions;
+      const curSub = Math.min(engSubIdx, qs.length - 1);
+      const q = qs[curSub];
+      const subDone = st.subDone[0][curSub];
+      const allListenDone = st.subDone[0].every(Boolean);
+
       card.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 border border-violet-200">1단계 · 🎧 듣고 빈칸 채우기</span>
-          <span class="text-xs text-slate-400 font-mono">1 / 5</span>
-        </div>
-        <div class="bg-slate-900 text-white rounded-xl p-4 space-y-3 text-center">
-          <div class="flex items-center justify-center gap-2">
-            <button id="eng-play-normal" class="tactile-btn px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold">🔊 보통 속도 (1.0x)</button>
-            <button id="eng-play-slow" class="tactile-btn px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-bold">🐢 천천히 (0.75x)</button>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 border border-violet-200">1단계 · 🎧 실전 대화 듣기 (TOEIC형 3문항)</span>
+          <div class="flex items-center gap-1">
+            ${qs.map((_, qi) => `<button data-l-sub="${qi}" class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${qi === curSub ? 'bg-violet-600 text-white border-violet-600' : st.subDone[0][qi] ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-50 text-slate-600 border-slate-200'}">Q${qi + 1}</button>`).join('')}
           </div>
-          <div class="font-mono text-base sm:text-lg font-bold text-indigo-200">${doneNow ? q.sentence : q.display}</div>
-          <div class="text-xs text-slate-400">${q.ko}</div>
         </div>
-        <div id="eng-s1-choices" class="grid grid-cols-2 gap-2">
-          ${q.choices.map((w, idx) => {
-            let cls = 'bg-slate-50 hover:bg-violet-50 border-slate-200 text-slate-800';
-            if (doneNow) {
-              if (w === q.blankWord) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-black';
-              else cls = 'bg-slate-50 border-slate-200 text-slate-400';
-            } else if (engPendingChoice === idx) {
-              cls = 'bg-violet-50 border-violet-500 text-violet-950 font-black ring-2 ring-violet-200';
-            }
-            return `<button data-s1="${idx}" ${doneNow ? 'disabled' : ''} class="tactile-btn py-3 px-3 rounded-xl border-2 text-sm font-bold transition ${cls}">${w}</button>`;
-          }).join('')}
+
+        <!-- Dialogue Audio Player -->
+        <div class="bg-slate-900 text-white rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="eng-dlg-normal" class="tactile-btn px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold">🔊 대화 전체 듣기 (1.0x)</button>
+            <button id="eng-dlg-slow" class="tactile-btn px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-bold">🐢 천천히 (0.75x)</button>
+            <button id="eng-dlg-stop" class="tactile-btn px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">⏹️ 정지</button>
+            <button id="eng-dlg-script" class="tactile-btn px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-indigo-200 text-xs font-bold">${engShowScript || allListenDone ? '🙈 대본 숨기기' : '📜 대본 보기'}</button>
+          </div>
+          ${(engShowScript || allListenDone) ? `
+            <div class="space-y-1.5 pt-2 border-t border-slate-800 text-left">
+              ${lines.map((ln, li) => `
+                <div class="p-2 rounded-lg text-xs ${engActiveLine === li ? 'bg-violet-900/70 border border-violet-400' : 'bg-slate-800/70'}">
+                  <span class="font-black ${ln.speaker === 'A' ? 'text-sky-300' : 'text-amber-300'} mr-1.5">[${ln.speaker} · ${ln.role}]</span>
+                  <span class="font-semibold text-white">${ln.en}</span>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${ln.ko}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="text-center text-xs text-slate-400 py-1">
+              두 사람(A ↔ B)의 4턴 대화를 끝까지 듣고 아래 3문항을 풀어보세요!
+            </div>
+          `}
         </div>
-        ${doneNow ? `
+
+        <!-- Active Listening Question -->
+        <div class="space-y-2.5">
+          <div class="text-sm font-extrabold text-slate-900">Q1-${curSub + 1}. ${q.question}</div>
+          <div class="space-y-2">
+            ${q.choices.map((c, idx) => {
+              let cls = 'bg-slate-50 hover:bg-violet-50 border-slate-200 text-slate-800';
+              if (subDone) {
+                if (idx === q.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+              } else if (engPendingChoice === idx) {
+                cls = 'bg-violet-50 border-violet-500 text-violet-950 font-bold ring-2 ring-violet-200';
+              }
+              return `<button data-s1="${idx}" ${subDone ? 'disabled' : ''} class="tactile-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm transition ${cls}">${idx + 1}. ${c}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        ${subDone ? `
           <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 space-y-2">
             <div class="font-black text-emerald-900">💡 ${q.explain}</div>
-            <button id="eng-next-step" class="tactile-btn w-full py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">2단계 어순 배열로 →</button>
+            <button id="eng-l-next" class="tactile-btn w-full py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
+              ${curSub < qs.length - 1 ? `다음 듣기 문제 (Q1-${curSub + 2}) →` : '2단계 어순 배열 (3문항)으로 →'}
+            </button>
           </div>
         ` : `
           <button id="eng-s1-submit" ${engPendingChoice === null ? 'disabled' : ''} class="tactile-btn w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-extrabold text-sm border-b-4 border-violet-800 disabled:border-slate-300">✅ 정답 제출</button>
         `}
       `;
-      document.getElementById('eng-play-normal').addEventListener('click', () => speakEnglish(q.sentence, 1.0));
-      document.getElementById('eng-play-slow').addEventListener('click', () => speakEnglish(q.sentence, 0.72));
+
+      document.getElementById('eng-dlg-normal').addEventListener('click', () => speakDialogueLines(lines, 1.0));
+      document.getElementById('eng-dlg-slow').addEventListener('click', () => speakDialogueLines(lines, 0.76));
+      document.getElementById('eng-dlg-stop').addEventListener('click', stopEnglishSpeech);
+      document.getElementById('eng-dlg-script').addEventListener('click', () => {
+        sfx.tap(); engShowScript = !engShowScript; renderEnglish();
+      });
+      card.querySelectorAll('[data-l-sub]').forEach(b => b.addEventListener('click', () => {
+        sfx.tap(); engSubIdx = Number(b.dataset.lSub); engPendingChoice = null; renderEnglish();
+      }));
       card.querySelectorAll('[data-s1]').forEach(b => b.addEventListener('click', () => {
         sfx.tap(); engPendingChoice = Number(b.dataset.s1); renderEnglish();
       }));
-      const sub = document.getElementById('eng-s1-submit');
-      if (sub) sub.addEventListener('click', () => {
-        const ok = q.choices[engPendingChoice] === q.blankWord;
-        st.done[0] = true; st.correct[0] = ok;
-        if (ok) sfx.good(); else { sfx.bad(); addWeakness(q.sentence, q.ko, '🎧 듣기 약점'); showToast('아쉬워요! 약점 노트에 자동 저장되었습니다.'); }
+      const sub1 = document.getElementById('eng-s1-submit');
+      if (sub1) sub1.addEventListener('click', () => {
+        const ok = engPendingChoice === q.answer;
+        st.subDone[0][curSub] = true;
+        st.subCorrect[0][curSub] = ok;
+        if (st.subDone[0].every(Boolean)) { st.done[0] = true; st.correct[0] = st.subCorrect[0].every(Boolean); }
+        if (ok) sfx.good();
+        else { sfx.bad(); addWeakness(lines[0].en, lines[0].ko, '🎧 듣기 약점'); showToast('아쉬워요! 핵심 대화 문장을 약점 노트에 저장했습니다.'); }
         engPendingChoice = null;
         checkEngAllDone(st); renderEnglish();
       });
+      const lnxt = document.getElementById('eng-l-next');
+      if (lnxt) lnxt.addEventListener('click', () => {
+        sfx.tap(); stopEnglishSpeech();
+        if (curSub < qs.length - 1) { engSubIdx = curSub + 1; engPendingChoice = null; }
+        else { engStep = 1; engSubIdx = 0; engOrderSelected = []; }
+        renderEnglish();
+      });
     } else if (engStep === 1) {
-      // Step 2: Word Order Builder
-      const q = lesson.order;
-      const rng = createRng(`${activeDateStr}:eng:order`);
+      // Step 2: Word Order Builder (3 Questions)
+      const orders = lesson.orders;
+      const curSub = Math.min(engSubIdx, orders.length - 1);
+      const q = orders[curSub];
+      const subDone = st.subDone[1][curSub];
+      const rng = createRng(`${activeDateStr}:eng:order:${curSub}`);
       const shuffled = q.tokens.map((t, i) => ({ t, i })).sort(() => rng() - 0.5);
       const selectedWords = engOrderSelected.map(i => q.tokens[i]);
+
       card.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 border border-violet-200">2단계 · 🧩 어순 배열하기</span>
-          <span class="text-xs text-slate-400 font-mono">2 / 5</span>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 border border-violet-200">2단계 · 🧩 어순 배열하기 (3문항)</span>
+          <div class="flex items-center gap-1">
+            ${orders.map((_, qi) => `<button data-o-sub="${qi}" class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${qi === curSub ? 'bg-violet-600 text-white border-violet-600' : st.subDone[1][qi] ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-50 text-slate-600 border-slate-200'}">Q${qi + 1}</button>`).join('')}
+          </div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold text-slate-900">
-          "${q.ko}"
+          Q2-${curSub + 1}. "${q.ko}"
         </div>
         <div class="min-h-[54px] p-3 rounded-xl border-2 border-dashed border-violet-300 bg-violet-50/40 flex flex-wrap gap-1.5 items-center">
-          ${doneNow
+          ${subDone
             ? `<span class="font-mono font-bold text-emerald-800 text-sm">${q.tokens.join(' ')}</span>`
             : (selectedWords.length
                 ? engOrderSelected.map((tokIdx, pos) => `<button data-ord-rm="${pos}" class="px-2.5 py-1.5 rounded-lg bg-violet-600 text-white text-xs font-bold">${q.tokens[tokIdx]}</button>`).join('')
                 : '<span class="text-xs text-slate-400">아래 영어 단어 조각을 순서대로 눌러 문장을 완성하세요</span>')
           }
         </div>
-        ${!doneNow ? `
+        ${!subDone ? `
           <div class="flex flex-wrap gap-1.5">
             ${shuffled.map(({ t, i }) => {
               const used = engOrderSelected.includes(i);
@@ -3643,10 +3820,15 @@
               <span class="font-black text-emerald-900">💡 ${q.explain}</span>
               <button id="eng-s2-listen" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 ml-2">🔊 듣기</button>
             </div>
-            <button id="eng-next-step" class="tactile-btn w-full py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">3단계 실전 회화로 →</button>
+            <button id="eng-o-next" class="tactile-btn w-full py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
+              ${curSub < orders.length - 1 ? `다음 어순 문제 (Q2-${curSub + 2}) →` : '3단계 실전 회화 (3문항)으로 →'}
+            </button>
           </div>
         `}
       `;
+      card.querySelectorAll('[data-o-sub]').forEach(b => b.addEventListener('click', () => {
+        sfx.tap(); engSubIdx = Number(b.dataset.oSub); engOrderSelected = []; renderEnglish();
+      }));
       card.querySelectorAll('[data-ord-add]').forEach(b => b.addEventListener('click', () => {
         sfx.tap(); engOrderSelected.push(Number(b.dataset.ordAdd)); renderEnglish();
       }));
@@ -3660,7 +3842,8 @@
         const built = engOrderSelected.map(i => q.tokens[i]).join(' ');
         const target = q.tokens.join(' ');
         const ok = built === target;
-        st.done[1] = true; st.correct[1] = ok;
+        st.subDone[1][curSub] = true; st.subCorrect[1][curSub] = ok;
+        if (st.subDone[1].every(Boolean)) { st.done[1] = true; st.correct[1] = st.subCorrect[1].every(Boolean); }
         if (ok) { sfx.good(); speakEnglish(target, 1.0); }
         else { sfx.bad(); addWeakness(target, q.ko, '🧩 어순 약점'); showToast('어순이 조금 달랐어요! 약점 노트에 저장했습니다.'); }
         engOrderSelected = [];
@@ -3668,48 +3851,67 @@
       });
       const lst2 = document.getElementById('eng-s2-listen');
       if (lst2) lst2.addEventListener('click', () => speakEnglish(q.tokens.join(' '), 1.0));
+      const onxt = document.getElementById('eng-o-next');
+      if (onxt) onxt.addEventListener('click', () => {
+        sfx.tap();
+        if (curSub < orders.length - 1) { engSubIdx = curSub + 1; engOrderSelected = []; }
+        else { engStep = 2; engSubIdx = 0; engPendingChoice = null; }
+        renderEnglish();
+      });
     } else if (engStep === 2) {
-      // Step 3: Real-world Situation Dialogue
-      const q = lesson.dialogue;
+      // Step 3: Real-world Situation Dialogue (3 Questions)
+      const dlgs = lesson.dialogues;
+      const curSub = Math.min(engSubIdx, dlgs.length - 1);
+      const q = dlgs[curSub];
+      const subDone = st.subDone[2][curSub];
+
       card.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 border border-violet-200">3단계 · 💬 실전 상황 회화</span>
-          <span class="text-xs text-slate-400 font-mono">3 / 5</span>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 border border-violet-200">3단계 · 💬 실전 상황 회화 (3문항)</span>
+          <div class="flex items-center gap-1">
+            ${dlgs.map((_, qi) => `<button data-d-sub="${qi}" class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${qi === curSub ? 'bg-violet-600 text-white border-violet-600' : st.subDone[2][qi] ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-50 text-slate-600 border-slate-200'}">Q${qi + 1}</button>`).join('')}
+          </div>
         </div>
         <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-bold text-amber-950 leading-relaxed">
-          ${q.prompt}
+          Q3-${curSub + 1}. ${q.prompt}
         </div>
         <div class="space-y-2">
           ${q.choices.map((c, idx) => {
             let cls = 'bg-slate-50 hover:bg-violet-50 border-slate-200 text-slate-800';
-            if (doneNow) {
+            if (subDone) {
               if (idx === q.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
               else cls = 'bg-slate-50 border-slate-200 text-slate-400';
             } else if (engPendingChoice === idx) {
               cls = 'bg-violet-50 border-violet-500 text-violet-950 font-bold ring-2 ring-violet-200';
             }
-            return `<button data-s3="${idx}" ${doneNow ? 'disabled' : ''} class="tactile-btn w-full text-left px-3.5 py-3 rounded-xl border-2 text-xs sm:text-sm transition ${cls}">${idx + 1}. ${c}</button>`;
+            return `<button data-s3="${idx}" ${subDone ? 'disabled' : ''} class="tactile-btn w-full text-left px-3.5 py-3 rounded-xl border-2 text-xs sm:text-sm transition ${cls}">${idx + 1}. ${c}</button>`;
           }).join('')}
         </div>
-        ${doneNow ? `
+        ${subDone ? `
           <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 space-y-2">
             <div class="flex items-center justify-between">
               <span class="font-black text-emerald-900">💡 ${q.explain}</span>
               <button id="eng-s3-listen" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 ml-2">🔊 듣기</button>
             </div>
-            <button id="eng-next-step" class="tactile-btn w-full py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">4단계 핵심 표현 짝짓기로 →</button>
+            <button id="eng-d-next" class="tactile-btn w-full py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
+              ${curSub < dlgs.length - 1 ? `다음 회화 문제 (Q3-${curSub + 2}) →` : '4단계 핵심 표현 짝짓기로 →'}
+            </button>
           </div>
         ` : `
           <button id="eng-s3-submit" ${engPendingChoice === null ? 'disabled' : ''} class="tactile-btn w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-extrabold text-sm border-b-4 border-violet-800 disabled:border-slate-300">✅ 정답 제출</button>
         `}
       `;
+      card.querySelectorAll('[data-d-sub]').forEach(b => b.addEventListener('click', () => {
+        sfx.tap(); engSubIdx = Number(b.dataset.dSub); engPendingChoice = null; renderEnglish();
+      }));
       card.querySelectorAll('[data-s3]').forEach(b => b.addEventListener('click', () => {
         sfx.tap(); engPendingChoice = Number(b.dataset.s3); renderEnglish();
       }));
       const sub3 = document.getElementById('eng-s3-submit');
       if (sub3) sub3.addEventListener('click', () => {
         const ok = engPendingChoice === q.answer;
-        st.done[2] = true; st.correct[2] = ok;
+        st.subDone[2][curSub] = true; st.subCorrect[2][curSub] = ok;
+        if (st.subDone[2].every(Boolean)) { st.done[2] = true; st.correct[2] = st.subCorrect[2].every(Boolean); }
         if (ok) { sfx.good(); speakEnglish(q.choices[q.answer], 1.0); }
         else { sfx.bad(); addWeakness(q.choices[q.answer], lesson.situation, '💬 회화 약점'); showToast('약점 노트에 정답 표현을 저장했습니다.'); }
         engPendingChoice = null;
@@ -3717,6 +3919,13 @@
       });
       const lst3 = document.getElementById('eng-s3-listen');
       if (lst3) lst3.addEventListener('click', () => speakEnglish(q.choices[q.answer], 1.0));
+      const dnxt = document.getElementById('eng-d-next');
+      if (dnxt) dnxt.addEventListener('click', () => {
+        sfx.tap();
+        if (curSub < dlgs.length - 1) { engSubIdx = curSub + 1; engPendingChoice = null; }
+        else { engStep = 3; engSubIdx = 0; engPairSelEn = null; engPairMatched = []; }
+        renderEnglish();
+      });
     } else if (engStep === 3) {
       // Step 4: Vocabulary Pair Matching
       const pairs = lesson.pairs;
