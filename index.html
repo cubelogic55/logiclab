@@ -188,7 +188,7 @@
         🧩 로직 그리드
       </button>
       <button data-nav="news" class="nav-tab flex-1 py-1.5 px-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-center">
-        📰 시사독해
+        📰 데일리 시사
       </button>
       <button data-nav="ranking" class="nav-tab flex-1 py-1.5 px-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-center">
         🏆 랭킹
@@ -290,7 +290,7 @@
                 <span class="text-[11px] font-bold text-sky-600">언어독해·중점파악 · 5문제</span>
                 <span id="home-news-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">미도전</span>
               </div>
-              <h2 class="text-lg font-extrabold text-slate-900">데일리 시사 독해</h2>
+              <h2 class="text-lg font-extrabold text-slate-900">데일리 시사</h2>
               <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
                 매일 <strong>경제·금융 / 정책·행정 / 사회·복지 / 외교·국제 / 과학·IT</strong> 5개 분야 공공 브리핑 지문을 읽고 핵심 논리를 추론하는 5지선다 두뇌 훈련! 취준생 시사·언어논리와 두뇌 활력 유지에 최적화되어 있습니다.
               </p>
@@ -689,7 +689,10 @@
         <!-- Newspaper Passage -->
         <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
           <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <span id="news-cat-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">🏙️ 사회</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="news-cat-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">💰 경제·금융</span>
+              <span id="news-qtype-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">📌 NCS · 주제 파악</span>
+            </div>
             <span id="news-q-counter" class="text-xs font-mono font-bold text-slate-400">1 / 5</span>
           </div>
           <h2 id="news-headline" class="text-base sm:text-lg font-black text-slate-900 leading-snug"></h2>
@@ -722,7 +725,7 @@
       <div id="news-result-card" class="hidden bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 sm:p-5 space-y-3.5 animate-pop">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div id="news-result-title" class="text-base sm:text-lg font-black text-sky-950">🎉 오늘의 시사 독해 완료!</div>
+            <div id="news-result-title" class="text-base sm:text-lg font-black text-sky-950">🎉 오늘의 데일리 시사 완료!</div>
             <div id="news-result-stats" class="text-xs font-bold text-sky-800 mt-0.5">5문제 중 5문제 정답 · 소요 시간 01:20</div>
           </div>
           <span id="news-result-grade" class="px-2.5 py-1 rounded-xl bg-sky-600 text-white font-black text-xs shrink-0">상위 8%</span>
@@ -768,7 +771,7 @@
           <button data-rank-tab="blackbox" class="rank-tab py-2 px-2 rounded-lg text-xs font-extrabold transition">🧪 블랙박스</button>
           <button data-rank-tab="grid_basic" class="rank-tab py-2 px-2 rounded-lg text-xs font-extrabold transition">🧩 그리드 기본</button>
           <button data-rank-tab="grid_hard" class="rank-tab py-2 px-2 rounded-lg text-xs font-extrabold transition">🔥 그리드 하드</button>
-          <button data-rank-tab="news" class="rank-tab py-2 px-2 rounded-lg text-xs font-extrabold transition">📰 시사독해</button>
+          <button data-rank-tab="news" class="rank-tab py-2 px-2 rounded-lg text-xs font-extrabold transition">📰 데일리 시사</button>
         </div>
       </div>
 
@@ -2270,7 +2273,8 @@
       {
         headline: '초고령사회 돌봄 공백, AI 돌봄 로봇이 해법 될까',
         body: '국내 65세 이상 고령 인구 비중이 빠르게 높아지면서 요양보호사 인력난이 심화되고 있다. 일부 지자체는 독거 어르신 가정에 대화형 AI 돌봄 로봇을 보급해 복약 알림과 응급 호출 기능을 제공하고 있다. 초기 시범 사업 결과 어르신의 정서적 고립감이 줄고 야간 응급 대응 시간이 단축되는 성과가 나타났다. 다만 전문가들은 기기가 인간의 정서적 교감을 완전히 대체할 수 없는 만큼, 대면 돌봄 인력의 처우 개선과 기술 보조를 병행해야 한다고 지적한다.',
-        question: '윗글의 핵심 논지로 가장 적절한 것은?',
+        qType: 'NCS · 주제 파악',
+        question: '윗글의 주제로 가장 올바른 것은?',
         choices: [
           'AI 돌봄 로봇 도입만으로 고령층 요양 인력 문제를 완전히 해결할 수 있다.',
           '돌봄 로봇은 비용이 높아 지자체 시범 사업에서 실효성이 없는 것으로 판명됐다.',
@@ -2284,6 +2288,7 @@
       {
         headline: '지방 소멸 대응 패러다임, "정주인구"에서 "생활인구"로 전환',
         body: '인구 감소 지역 지자체들이 주민등록상 거주자를 늘리는 기존 정책에서 벗어나, 통근·통학·관광·워케이션 등으로 지역에 체류하며 소비하는 "생활인구" 확대에 주목하고 있다. 전국적인 저출산 추세 속에서 지자체 간 정주인구 유치 경쟁은 서로의 인구를 빼앗는 제로섬 게임에 그치기 쉽기 때문이다. 실제로 주말 체류형 프로그램과 공유 오피스를 확충한 일부 소도시는 상권 매출이 뚜렷하게 반등했다. 전문가들은 교통 접근성과 지역 특화 콘텐츠를 결합해야 일회성 방문이 정기적 체류로 이어진다고 강조한다.',
+        qType: 'NCS · 논리 추론',
         question: '윗글을 바탕으로 추론한 내용으로 적절하지 않은 것은?',
         choices: [
           '정주인구 중심의 유치 경쟁은 국가 전체 인구 증가로 이어지기 어렵다.',
@@ -2298,6 +2303,7 @@
       {
         headline: '대중교통 무제한 정기권, 승용차 이용 줄였지만 재정 부담 과제',
         body: '주요 대도시가 도입한 대중교통 정액 무제한 정기권이 시행 1년 만에 이용자 수백만 명을 돌파하며 호응을 얻고 있다. 교통비 절감 효과 덕분에 출퇴근 시간대 자가용 이용이 소폭 감소하고 탄소 배출 저감에도 기여했다는 분석이 나온다. 그러나 이용 횟수가 늘어날수록 지자체가 운송 기관에 보전해야 하는 적자 규모가 커져 장기적인 재정 건전성에 대한 우려도 제기된다. 정책 연구진은 요금 할인에만 의존하기보다 배차 간격 단축과 환승 편의성 개선을 병행해야 지속 가능성을 확보할 수 있다고 조언한다.',
+        qType: 'NCS · 사실 일치',
         question: '윗글의 내용과 일치하는 것은?',
         choices: [
           '대중교통 정기권 도입 이후 출퇴근 시간대 자가용 이용이 오히려 증가했다.',
@@ -2326,7 +2332,8 @@
       {
         headline: '1인 가구 비중 35% 돌파… 주거·소비 지형도 전면 재편',
         body: '전체 가구 중 1인 가구가 차지하는 비중이 사상 처음으로 35%를 넘어섰다. 과거에는 청년층 중심이었던 1인 가구가 최근에는 중장년과 노년층까지 고르게 확산되면서 사회 전반의 소비 구조가 달라지고 있다. 유통업계는 소포장 신선식품과 밀키트 비중을 늘리고 있으며, 건설업계는 공유 주방과 보안 기능을 강화한 소형 주거 단지를 확대하고 있다. 전문가들은 1인 가구의 증가를 일시적 유행이 아닌 구조적 변화로 보고, 고독사 예방과 맞춤형 주거 안전망 구축이 시급하다고 진단한다.',
-        question: '윗글의 중심 내용으로 가장 알맞은 것은?',
+        qType: 'NCS · 주제 파악',
+        question: '윗글의 주제로 가장 올바른 것은?',
         choices: [
           '1인 가구는 주로 청년층에 국한되어 있어 노년층 정책과는 무관하다.',
           '1인 가구의 구조적 확산에 따라 유통·주거 산업과 사회 안전망 재편이 요구된다.',
@@ -2542,7 +2549,8 @@
       {
         headline: '글로벌 반도체 보조금 전쟁, "자국 우선주의"가 바꾼 산업 지도',
         body: '반도체가 인공지능과 국방의 핵심 전략 자산으로 부상하면서 미국·유럽·일본 등이 천문학적인 보조금을 내걸고 첨단 반도체 공장 유치에 나섰다. 과거에는 설계·장비·제조가 국가별로 정교하게 분업되어 있었으나, 이제는 자국 영토 안에 핵심 생산 시설을 확보하려는 산업 정책이 대세가 되었다. 글로벌 파운드리 기업들은 보조금 혜택을 받아 해외 투자를 늘리고 있지만, 현지 전문 인력 부족과 높은 건설 비용으로 가동 일정이 지연되는 사례도 속출하고 있다. 전문가들은 보조금 규모 못지않게 안정적인 전력망과 전문 인재 생태계 구축이 승부처가 될 것이라고 전망한다.',
-        question: '윗글의 핵심 내용으로 가장 적절한 것은?',
+        qType: 'NCS · 주제·제목 파악',
+        question: '윗글의 주제로 가장 올바른 것은?',
         choices: [
           '반도체 산업은 국가 간 분업 구조가 더욱 강화되어 해외 공장 건설이 중단되었다.',
           '주요국이 반도체 공장 유치에 보조금을 쏟아붓고 있으나, 인력·전력·비용 등 생태계 확보가 관건이다.',
@@ -2586,6 +2594,7 @@
       {
         headline: '하늘에서 쏘는 초고속 인터넷… 저궤도 위성통신 상용화 경쟁',
         body: '지표면에서 약 300~1,200km 높이의 낮은 궤도에 수천 개의 소형 위성을 띄워 전 세계 어디서나 인터넷을 제공하는 저궤도 위성통신(LEO) 시장이 급성장하고 있다. 기존 정지궤도 위성보다 지구와 가까워 통신 지연 시간이 짧고, 기지국 설치가 어려운 산간·해상·항공기·재난 지역에서도 안정적인 연결을 유지할 수 있다. 그러나 수명이 짧은 소형 위성을 주기적으로 대량 발사해야 해 초기 투자 비용이 막대하며, 지구 궤도의 우주 쓰레기 증가와 천문 관측 방해 문제도 해결 과제로 꼽힌다. 통신업계는 지상 이동통신망과 위성통신이 경쟁하기보다 음영 지역을 메우는 상호 보완 관계로 발전할 것으로 전망한다.',
+        qType: 'NCS · 사실 일치',
         question: '윗글의 내용과 일치하는 것은?',
         choices: [
           '저궤도 위성은 기존 정지궤도 위성보다 지구에서 더 멀리 떨어져 있다.',
@@ -2777,7 +2786,7 @@
     if (showResult) {
       const rank = newsRankFromScore(st.correctCount, st.elapsedSec);
       const emojis = st.answers.map((a, i) => a === set[i].answer ? '🟩' : '🟥').join('');
-      const titleMsg = st.correctCount === 5 ? '🏆 완벽한 독해력! 5문제 만점!' : `🎉 오늘의 시사 독해 완료! (${st.correctCount}/5)`;
+      const titleMsg = st.correctCount === 5 ? '🏆 완벽한 독해력! 5문제 만점!' : `🎉 오늘의 데일리 시사 완료! (${st.correctCount}/5)`;
       document.getElementById('news-result-title').textContent = titleMsg;
       document.getElementById('news-result-stats').textContent = `5문제 중 ${st.correctCount}문제 정답 · 소요 시간 ${formatSec(st.elapsedSec)}`;
       document.getElementById('news-result-grade').textContent = rank;
@@ -2788,13 +2797,14 @@
           <div class="text-[10px] font-bold mt-0.5">${item.catLabel}</div>
         </div>`;
       }).join('');
-      document.getElementById('news-share-preview').textContent = `📰 로직랩 시사 독해 #${pNum} | ${st.correctCount}/5 정답 (${formatSec(st.elapsedSec)} · ${rank}) ${emojis}`;
+      document.getElementById('news-share-preview').textContent = `📰 로직랩 데일리 시사 #${pNum} | ${st.correctCount}/5 정답 (${formatSec(st.elapsedSec)} · ${rank}) ${emojis}`;
       updateNewsTimerUI();
       return;
     }
 
     const q = set[newsCurrentIdx];
     document.getElementById('news-cat-badge').textContent = `${q.catIcon} ${q.catLabel}`;
+    document.getElementById('news-qtype-badge').textContent = `📌 ${q.qType || 'NCS · 핵심 독해'}`;
     document.getElementById('news-q-counter').textContent = `${newsCurrentIdx + 1} / 5`;
     document.getElementById('news-headline').textContent = q.headline;
     const bodyEl = document.getElementById('news-body');
@@ -3201,7 +3211,7 @@
         };
       }
     } else if (activeRankTab === 'news') {
-      document.getElementById('rank-table-title').textContent = `📰 시사 독해 #${pNum} 데일리 랭킹`;
+      document.getElementById('rank-table-title').textContent = `📰 데일리 시사 #${pNum} 데일리 랭킹`;
       document.getElementById('rank-table-criteria').textContent = '기준: 정답 수 · 최단 시간순';
       const st = peekNewsState(activeDateStr);
       if (st && st.cleared) {
@@ -3282,7 +3292,7 @@
         <button id="rank-copy-my-btn" class="tactile-btn px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold border-b-4 border-indigo-800">📋 내 순위 복사</button>
       `;
       document.getElementById('rank-copy-my-btn').addEventListener('click', () => {
-        const gameTitle = activeRankTab === 'blackbox' ? '블랙박스' : activeRankTab === 'news' ? '시사 독해' : (activeRankTab === 'grid_hard' ? '로직 그리드(하드)' : '로직 그리드(기본)');
+        const gameTitle = activeRankTab === 'blackbox' ? '블랙박스' : activeRankTab === 'news' ? '데일리 시사' : (activeRankTab === 'grid_hard' ? '로직 그리드(하드)' : '로직 그리드(기본)');
         copyText(`🏆 로직랩 ${gameTitle} #${pNum} | ${myPos}위 (상위 ${pct}%) · ${detail}\n${SITE_URL}`, '내 순위와 사이트 주소가 복사되었습니다!');
       });
     } else {
@@ -3526,7 +3536,7 @@
   });
   document.getElementById('news-btn-copy-share').addEventListener('click', () => {
     const txt = document.getElementById('news-share-preview').textContent;
-    copyText(`${txt}\n${SITE_URL}`, '시사 독해 결과 카드와 사이트 주소가 복사되었습니다!');
+    copyText(`${txt}\n${SITE_URL}`, '데일리 시사 결과 카드와 사이트 주소가 복사되었습니다!');
   });
   document.getElementById('news-btn-go-rank').addEventListener('click', () => {
     activeRankTab = 'news';
