@@ -3439,7 +3439,30 @@
     } catch {}
   }
 
-  function speakDialogueLines(lines, rate = 1.0, onLineStart = null, onDone = null) {
+  function speakDialogueLines(lines, rate = 1.0, onLineStart = null, onDone = null, audioUrl = null) {
+    if (audioUrl) {
+      try {
+        stopEnglishSpeech();
+        const mySession = dialogueSessionId;
+        const audio = new Audio(audioUrl);
+        activeAudioEl = audio;
+        audio.playbackRate = rate;
+        const el = document.getElementById('eng-live-speaker');
+        if (el) {
+          el.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-200">🎧 원어민 남·여 실전 대화 재생 중... (${rate < 1 ? '0.75x 느리게' : '1.0x 보통'})</span>`;
+        }
+        audio.onended = () => {
+          if (mySession === dialogueSessionId && onDone) onDone();
+        };
+        audio.onerror = () => {
+          if (mySession === dialogueSessionId) speakDialogueLines(lines, rate, onLineStart, onDone, null);
+        };
+        audio.play().catch(() => {
+          if (mySession === dialogueSessionId) speakDialogueLines(lines, rate, onLineStart, onDone, null);
+        });
+        return;
+      } catch {}
+    }
     try {
       if (!('speechSynthesis' in window)) {
         showToast('이 브라우저에서는 음성 재생을 지원하지 않습니다.');
@@ -3777,8 +3800,8 @@
         const el = document.getElementById('eng-live-speaker');
         if (el) el.textContent = '✅ 대화 재생 완료! 다시 듣거나 아래 3문항을 풀어보세요.';
       };
-      document.getElementById('eng-dlg-normal').addEventListener('click', () => speakDialogueLines(lines, 1.0, onLineSpeak, onSpeakDone));
-      document.getElementById('eng-dlg-slow').addEventListener('click', () => speakDialogueLines(lines, 0.76, onLineSpeak, onSpeakDone));
+      document.getElementById('eng-dlg-normal').addEventListener('click', () => speakDialogueLines(lines, 1.0, onLineSpeak, onSpeakDone, q.audioUrl || null));
+      document.getElementById('eng-dlg-slow').addEventListener('click', () => speakDialogueLines(lines, 0.78, onLineSpeak, onSpeakDone, q.audioUrl || null));
       document.getElementById('eng-dlg-stop').addEventListener('click', () => { stopEnglishSpeech(); onSpeakDone(); });
       document.getElementById('eng-dlg-script').addEventListener('click', () => {
         sfx.tap(); engShowScript = !engShowScript; renderEnglish();
