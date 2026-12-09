@@ -3435,12 +3435,82 @@
   }
 
   let dialogueSessionId = 0;
+  let engTtsActiveState = null;
+  let engTtsPausedState = null;
+  let engIsPaused = false;
+
+  function updateEngPauseBtn() {
+    const btn = document.getElementById('eng-dlg-stop');
+    if (!btn) return;
+    if (engIsPaused) {
+      btn.textContent = '▶️ 이어듣기';
+      btn.className = 'tactile-btn px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold ring-2 ring-emerald-300/60';
+    } else {
+      btn.textContent = '⏸️ 일시정지';
+      btn.className = 'tactile-btn px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold';
+    }
+  }
+
   function stopEnglishSpeech() {
     dialogueSessionId++;
+    engTtsActiveState = null;
+    engTtsPausedState = null;
+    engIsPaused = false;
     try {
       if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     } catch {}
+    updateEngPauseBtn();
+  }
+
+  function togglePauseResumeEnglish() {
+    const el = document.getElementById('eng-live-speaker');
+    if (engIsPaused) {
+      if (activeAudioEl && activeAudioEl.paused && !activeAudioEl.ended) {
+        engIsPaused = false;
+        updateEngPauseBtn();
+        activeAudioEl.playbackRate = engListenRate;
+        activeAudioEl.play().catch(() => {});
+        if (el) {
+          el.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-200">🎧 원어민 남·여 실전 대화 이어 듣는 중... (${engListenRate < 1 ? '0.75x 느리게' : '1.0x 보통'})</span>`;
+        }
+        return true;
+      }
+      if (engTtsPausedState) {
+        const ps = engTtsPausedState;
+        engTtsPausedState = null;
+        engIsPaused = false;
+        updateEngPauseBtn();
+        speakDialogueLines(ps.lines, ps.rate, ps.onLineStart, ps.onDone, null, ps.idx);
+        return true;
+      }
+      engIsPaused = false;
+      updateEngPauseBtn();
+      return false;
+    }
+    if (activeAudioEl && !activeAudioEl.paused && !activeAudioEl.ended) {
+      activeAudioEl.pause();
+      engIsPaused = true;
+      updateEngPauseBtn();
+      if (el) {
+        el.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-200">⏸️ 일시정지 (${fmtAudioTime(activeAudioEl.currentTime)}) · [▶️ 이어듣기]를 누르면 멈춘 곳부터 재생됩니다</span>`;
+      }
+      return true;
+    }
+    if (engTtsActiveState) {
+      engTtsPausedState = { ...engTtsActiveState };
+      engTtsActiveState = null;
+      engIsPaused = true;
+      dialogueSessionId++;
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+      updateEngPauseBtn();
+      if (el) {
+        el.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-200">⏸️ ${engTtsPausedState.idx + 1}번 문장에서 일시정지됨 · [▶️ 이어듣기]를 누르면 이어서 재생됩니다</span>`;
+      }
+      return true;
+    }
+    showToast('먼저 듣기 버튼을 눌러 재생해 주세요.');
+    return false;
   }
 
   function fmtAudioTime(sec) {
@@ -3528,7 +3598,12 @@
           };
         }
         audio.onended = () => {
-          if (mySession === dialogueSessionId && onDone) onDone();
+          if (mySession === dialogueSessionId) {
+            activeAudioEl = null;
+            engIsPaused = false;
+            updateEngPauseBtn();
+            if (onDone) onDone();
+          }
         };
         audio.onerror = () => {
           if (mySession === dialogueSessionId) speakDialogueLines(lines, rate, onLineStart, onDone, null, 0);
@@ -3552,9 +3627,14 @@
       function nextLine() {
         if (mySession !== dialogueSessionId) return;
         if (idx >= lines.length) {
+          engTtsActiveState = null;
+          engTtsPausedState = null;
+          engIsPaused = false;
+          updateEngPauseBtn();
           if (onDone) onDone();
           return;
         }
+        engTtsActiveState = { lines, idx, rate, onLineStart, onDone };
         const line = lines[idx];
         if (onLineStart) onLineStart(idx);
         const u = new SpeechSynthesisUtterance(line.en);
@@ -3839,7 +3919,7 @@
           <div class="flex flex-wrap items-center justify-center gap-2">
             <button id="eng-dlg-normal" class="tactile-btn px-3.5 py-2 rounded-xl ${engListenRate >= 1 ? 'bg-violet-600 hover:bg-violet-500 ring-2 ring-violet-300/60' : 'bg-violet-600/80 hover:bg-violet-500'} text-white text-xs font-extrabold">🔊 대화 전체 듣기 (1.0x)</button>
             <button id="eng-dlg-slow" class="tactile-btn px-3 py-2 rounded-xl ${engListenRate < 1 ? 'bg-amber-600 hover:bg-amber-500 ring-2 ring-amber-300/60' : 'bg-slate-700 hover:bg-slate-600'} text-slate-100 text-xs font-bold">🐢 천천히 (0.75x)</button>
-            <button id="eng-dlg-stop" class="tactile-btn px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">⏹️ 정지</button>
+            <button id="eng-dlg-stop" class="tactile-btn px-2.5 py-2 rounded-xl ${engIsPaused ? 'bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold ring-2 ring-emerald-300/60' : 'bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold'} text-xs">${engIsPaused ? '▶️ 이어듣기' : '⏸️ 일시정지'}</button>
             <button id="eng-dlg-script" class="tactile-btn px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-indigo-200 text-xs font-bold">${showNowScript ? '🙈 대본 숨기기' : '📜 대본 보기'}</button>
           </div>
           <div id="eng-mp3-bar" class="hidden items-center gap-2 pt-0.5 px-1">
@@ -3935,7 +4015,7 @@
         engListenRate = 0.78;
         speakDialogueLines(lines, 0.78, onLineSpeak, onSpeakDone, q.audioUrl || null, 0);
       });
-      document.getElementById('eng-dlg-stop').addEventListener('click', () => { stopEnglishSpeech(); onSpeakDone(); });
+      document.getElementById('eng-dlg-stop').addEventListener('click', () => { togglePauseResumeEnglish(); });
       document.getElementById('eng-dlg-script').addEventListener('click', () => {
         sfx.tap(); engShowScript = !engShowScript; renderEnglish();
       });
